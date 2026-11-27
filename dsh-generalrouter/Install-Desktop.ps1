@@ -15,9 +15,9 @@ $explicitHostConfig = $PSBoundParameters.ContainsKey('HostConfig') -and -not [st
 if (-not $ProjectRoot) { $ProjectRoot = (Get-Location).ProviderPath }
 # Optional command-line helper. Normal installation uses the App's Add plugin.
 if (-not $PackagePath) {
-    $PackagePath = Join-Path $PSScriptRoot 'dsh-generalrouter-0.1.13.tgz'
+    $PackagePath = Join-Path $PSScriptRoot 'dsh-generalrouter-0.1.14.tgz'
     if (-not (Test-Path -LiteralPath $PackagePath -PathType Leaf)) {
-        $PackagePath = Join-Path (Split-Path -Parent $PSScriptRoot) 'dsh-generalrouter-0.1.13.tgz'
+        $PackagePath = Join-Path (Split-Path -Parent $PSScriptRoot) 'dsh-generalrouter-0.1.14.tgz'
     }
 }
 $projectDirectory = [IO.Path]::GetFullPath($ProjectRoot)
@@ -76,7 +76,7 @@ $backupDirectory = Join-Path $dataDirectory ('generalrouter\install-backups\' + 
 Write-Host "将安装官方 bundle 格式发布包：$packageFile"
 Write-Host "本地工作目录：$projectDirectory"
 Write-Host "连接配置（默认本机共用）：$hostConfigPath"
-Write-Host '包内已包含匹配器、能力数据、skill 和 12 组模型调用映射。DSH App 的 provider 与子模型允许列表由你设置。'
+Write-Host '包内已包含匹配器、能力数据、skill 和 18 组模型调用映射。DSH App 的 provider 与子模型允许列表由你设置。'
 if (-not $Install) {
     Write-Host '尚未修改 profile 或本地配置。完全退出 DSH 后，加 -Install 执行安装。'
     return
@@ -104,9 +104,9 @@ if (-not (Test-Path -LiteralPath $installedPackage -PathType Container)) {
 New-Item -ItemType Directory -Path $configDirectory -Force | Out-Null
 if (-not (Test-Path -LiteralPath $hostConfigPath -PathType Leaf)) {
     Copy-Item -LiteralPath (Join-Path $installedPackage 'examples\host.example.json') -Destination $hostConfigPath
-    Write-Host '已建立 host.local.json；routes 可留空，自动使用包内 12 组模型调用映射。模板不含凭据。'
+    Write-Host '已建立 host.local.json；routes 可留空，自动使用包内 18 组模型调用映射。模板不含凭据。'
 } else {
-    Write-Host '保留已有 host.local.json 和自定义调用映射；routes 仅作可选覆盖，无需逐项补填包内 12 组默认映射。'
+    Write-Host '保留已有 host.local.json 和自定义调用映射；routes 仅作可选覆盖，无需逐项补填包内 18 组默认映射。'
 }
 $quotaPath = Join-Path $configDirectory 'quota.local.json'
 if (-not (Test-Path -LiteralPath $quotaPath -PathType Leaf)) {

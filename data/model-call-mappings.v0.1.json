@@ -1,34 +1,142 @@
 {
   "schema_version": "generalrouter-model-call-mappings.v1",
-  "recorded_on": "2026-10-19",
+  "recorded_on": "2026-11-27",
   "default_dsh_provider": "easy-cliproxyapi",
   "effort_policy": "mapped_if_supported_else_default",
   "routes": {
-    "gpt-6-astra:low": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6-astra", "reasoning_effort": "low", "pricing_id": "gpt-6-astra:low"},
-    "gpt-6-astra:medium": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6-astra", "reasoning_effort": "medium", "pricing_id": "gpt-6-astra:medium"},
-    "gpt-6-astra:high": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6-astra", "reasoning_effort": "high", "pricing_id": "gpt-6-astra:high"},
-    "gpt-6-astra:xhigh": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6-astra", "reasoning_effort": "xhigh", "pricing_id": "gpt-6-astra:xhigh"},
-    "gpt-6-astra:max": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6-astra", "reasoning_effort": "max", "pricing_id": "gpt-6-astra:max"},
-    "gpt-6-1-sol:low": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6.1-sol", "reasoning_effort": "low", "pricing_id": "gpt-6-1-sol:low"},
-    "gpt-6-1-sol:medium": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6.1-sol", "reasoning_effort": "medium", "pricing_id": "gpt-6-1-sol:medium"},
-    "gpt-6-1-sol:high": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6.1-sol", "reasoning_effort": "high", "pricing_id": "gpt-6-1-sol:high"},
-    "gpt-6-1-sol:xhigh": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6.1-sol", "reasoning_effort": "xhigh", "pricing_id": "gpt-6-1-sol:xhigh"},
-    "gpt-6-1-sol:max": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gpt-6.1-sol", "reasoning_effort": "max", "pricing_id": "gpt-6-1-sol:max"},
-    "gemini-3-8-flash:high": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gemini-3.8-flash-high", "reasoning_effort": "high", "pricing_id": "gemini-3-8-flash:high"},
-    "gemini-4-argon:high": {"enabled": true, "provider": "easy-cliproxyapi", "model": "gemini-4-argon", "reasoning_effort": "high", "pricing_id": "gemini-4-argon:high"}
+    "gpt-6-2-astra:low": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "low",
+      "pricing_id": "gpt-6-2-astra:low"
+    },
+    "gpt-6-2-astra:medium": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "medium",
+      "pricing_id": "gpt-6-2-astra:medium"
+    },
+    "gpt-6-2-astra:high": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "pricing_id": "gpt-6-2-astra:high"
+    },
+    "gpt-6-2-astra:xhigh": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "xhigh",
+      "pricing_id": "gpt-6-2-astra:xhigh"
+    },
+    "gpt-6-2-astra:max": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "max",
+      "pricing_id": "gpt-6-2-astra:max"
+    },
+    "gpt-6-2-sol:low": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "pricing_id": "gpt-6-2-sol:low"
+    },
+    "gpt-6-2-sol:medium": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "pricing_id": "gpt-6-2-sol:medium"
+    },
+    "gpt-6-2-sol:high": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "pricing_id": "gpt-6-2-sol:high"
+    },
+    "gpt-6-2-sol:xhigh": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "xhigh",
+      "pricing_id": "gpt-6-2-sol:xhigh"
+    },
+    "gpt-6-2-sol:max": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "max",
+      "pricing_id": "gpt-6-2-sol:max"
+    },
+    "gemini-4-hydrogen:low": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-hydrogen",
+      "reasoning_effort": "low",
+      "pricing_id": "gemini-4-hydrogen:low"
+    },
+    "gemini-4-hydrogen:medium": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-hydrogen",
+      "reasoning_effort": "medium",
+      "pricing_id": "gemini-4-hydrogen:medium"
+    },
+    "gemini-4-hydrogen:high": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-hydrogen",
+      "reasoning_effort": "high",
+      "pricing_id": "gemini-4-hydrogen:high"
+    },
+    "gemini-4-hydrogen:xhigh": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-hydrogen",
+      "reasoning_effort": "xhigh",
+      "pricing_id": "gemini-4-hydrogen:xhigh"
+    },
+    "gemini-4-neon:low": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-neon",
+      "reasoning_effort": "low",
+      "pricing_id": "gemini-4-neon:low"
+    },
+    "gemini-4-neon:medium": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-neon",
+      "reasoning_effort": "medium",
+      "pricing_id": "gemini-4-neon:medium"
+    },
+    "gemini-4-neon:high": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-neon",
+      "reasoning_effort": "high",
+      "pricing_id": "gemini-4-neon:high"
+    },
+    "gemini-4-neon:xhigh": {
+      "enabled": true,
+      "provider": "easy-cliproxyapi",
+      "model": "gemini-4-neon",
+      "reasoning_effort": "xhigh",
+      "pricing_id": "gemini-4-neon:xhigh"
+    }
   },
   "sources": [
-    "ECPA local model-catalog metadata read on 2026-10-19; no inference request was made.",
-    "https://github.com/router-for-me/CLIProxyAPI/blob/v8.0.34/internal/registry/models/models.json",
-    "https://github.com/router-for-me/CLIProxyAPI/blob/v8.0.34/internal/thinking/provider/codex/apply.go",
-    "https://github.com/router-for-me/CLIProxyAPI/blob/v8.0.34/internal/thinking/provider/gemini/apply.go",
-    "https://github.com/router-for-me/CLIProxyAPI/blob/v8.0.34/internal/thinking/provider/antigravity/apply.go",
-    "https://developers.openai.com/api/docs/models/gpt-6-astra",
-    "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+    "https://developers.openai.com/api/docs/models",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4"
   ],
   "notes": [
-    "Plugin-owned default mappings. DSH App provider registration, allowed models and effort metadata are configured by the user.",
-    "max maps to max, not ultra. The host checks supported efforts and otherwise omits the field to use the selected model default.",
-    "A configured mapping is not proof of a successful invocation. No model call or runtime trial has been performed."
+    "Model IDs and effort levels are vendor-documented. The provider value is the existing DSH configuration convention for usage attribution, not proof that any local invocation or subscription has access.",
+    "The main agent resolves tools and model availability; an unsupported effort falls back to the model default. No live invocation was performed."
   ]
 }

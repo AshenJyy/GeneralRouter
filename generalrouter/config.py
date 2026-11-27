@@ -16,7 +16,7 @@ DEFAULTS: dict[str, Any] = {
     "skill_dir": "skills/generalrouter-task-profile",
     "intelligence_prior": 0.40,
     "missing_penalty": 0.25,
-    "preferred_configuration": "gpt-6-astra:max",
+    "preferred_configuration": "gpt-6-2-astra:max",
 }
 
 

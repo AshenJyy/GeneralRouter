@@ -1,6 +1,6 @@
 # Core algorithm: capability vectors, task weights and matching
 
-This document describes the v0.1.13 implementation. The scoring formula remains unchanged from v0.1.7: convert recorded benchmark components into comparable capability groups, obtain an explicit task-weight profile, and rank configurations while keeping missing evidence visible. Router returns a model/effort recommendation; the main agent owns tool choice, execution and same-model repair with a fresh worker. Earlier execution guards, tickets and admission checks are no longer part of this boundary. A [recorded demonstration](demos/2026-10-30.md) exercised one recommendation-to-plugin delivery workflow, with a user-checked example. It is not a comparative performance experiment or a validation of every execution path.
+This document describes the v0.1.14 implementation. The scoring formula remains unchanged from v0.1.7: convert recorded benchmark components into comparable capability groups, obtain an explicit task-weight profile, and rank configurations while keeping missing evidence visible. Router returns a model/effort recommendation; the main agent owns tool choice, execution and same-model repair with a fresh worker. Earlier execution guards, tickets and admission checks are no longer part of this boundary. A [recorded demonstration](demos/2026-10-30.md) exercised one recommendation-to-plugin delivery workflow, with a user-checked example. It is not a comparative performance experiment or a validation of every execution path.
 
 The benchmark measurements and category proportions come from retained Artificial Analysis (AA) material. The grouping, fixed transforms, missing-data policy, task-profile contract and routing calculation are implemented in this project. Weighted averages, dot products and ridge regression are established methods; they are not claimed as new mathematical algorithms.
 
@@ -20,7 +20,7 @@ The builder reads an exact AA model ID from the candidate configuration and its 
 
 ### Normalize the source components
 
-For Briefcase and GDPval Elo, the implementation uses the fixed project mapping:
+For Briefcase Elo (and historical GDPval Elo), the implementation uses the fixed project mapping:
 
 $$
 e(x)=\min(1,\max(0,(x-500)/2000)).
@@ -32,18 +32,18 @@ This is not candidate-pool min-max normalization: adding another candidate does 
 
 ### Aggregate within the four groups
 
-The coefficients below preserve the relative AA component proportions inside each category. Elo terms denote their transformed values; all other terms denote recorded fractions.
+The current snapshot uses the [AA v5.0.2 benchmark suite](https://artificialanalysis.ai/methodology/intelligence-benchmarking). Its tests are regrouped for this project. The weights below are relative within a group and are divided by the sum in that row. AA’s overall index and group weights are not used as model inputs.
 
-| Dimension | Calculation |
+| Dimension | Components and relative weights |
 | --- | --- |
-| Agentic $A$ | $\tfrac12\,Briefcase + \tfrac13\,GDPval + \tfrac16\,AutomationBench$ |
-| Coding $C$ | $\tfrac12\,TerminalBench + \tfrac12\,SciCode$ |
-| Knowledge/document $K$ | $\tfrac13\,OmniscienceAccuracy + \tfrac16(1-h) + \tfrac13\,GDPpdf + \tfrac16\,AALCR$ |
-| Scientific reasoning $S$ | $\tfrac12\,HLE + \tfrac12\,CritPt$ |
+| Agentic | AA-Briefcase v1.1 (15), AutomationBench-AA (5) |
+| Coding | Terminal-Bench 4.1 (10), FrontierCode-AA 2.0 (15) |
+| Knowledge/document | AA-Omniscience v1.1 accuracy (10) and non-hallucination (5), GDP.pdf (5) |
+| Scientific reasoning | HLE-Diamond (10), CritPt v2 Hard (10), Terminal-Bench-Science 0.1 (15) |
 
-These are project-derived groups, not AA's separately published Coding or Agentic indices, and not a claim to reproduce its complete official Intelligence Index implementation.
+Elo values are transformed as above; other components are observed fractions. Older snapshots retain their original definitions: scores are not directly comparable across snapshots with different tests. The original v0.1.13 data and formulas remain in [repository history](https://github.com/AshenJyy/GeneralRouter/tree/80b78943fd11cd59e81f0cc3295e281acb281f1b).
 
-If a required benchmark component is absent, its entire category is `null`. The builder also records the fraction of the category's component weight supported by observed data. It does not fill missing values with zero or rescale a partial category into an apparently complete score. The current execution snapshot has all required components for its twelve configurations; historical reference models have separate coverage records.
+If a required component is absent, its entire category remains `null`. The builder records observed weight coverage and neither fills missing values nor renormalizes a partial category. All 18 configurations in the bundled snapshot have the required components.
 
 Implementation: [`profile_vectors.py`](../generalrouter/profile_vectors.py), especially `_normalize`, `_categories` and `build_profiles`; input [`aa-components.v0.1.json`](../data/aa-components.v0.1.json); output [`model-vectors.v0.1.json`](../data/model-vectors.v0.1.json). The offline builder entry point is [`build_model_vectors.py`](../scripts/build_model_vectors.py).
 
@@ -65,7 +65,7 @@ $$
 
 Most work was DOM/CSS programming. Repairing the display of a scientific paper did not itself require solving a scientific problem. The coding weight of 0.85 is neither a difficulty score nor a predicted success rate. Difficulty is a separate field and is not used by the current scoring function.
 
-The existing four business-task reference fits remain a distinct source. For each reference, the offline implementation fits nonnegative coefficients with an unpenalized intercept:
+The existing four business-task reference fits remain a distinct historical source. They require a matching historical candidate derivation; the current snapshot takes planner-estimated or uncalibrated task profiles. For each reference, the offline implementation fits nonnegative coefficients with an unpenalized intercept:
 
 $$
 \min_{b,\,\boldsymbol\beta\geq0}

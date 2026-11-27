@@ -1,4 +1,4 @@
-# DSH integration — v0.1.13
+# DSH integration — v0.1.14
 
 GeneralRouter is a selector. DSH and its main agent own execution.
 
@@ -15,4 +15,4 @@ Optional tools:
 
 The old prepare-repair, append-task, release and record-acceptance tools have been removed. Historical run files remain readable. No tool guard or pre-execute handler is installed. Failed recording does not prevent the main agent from using another tool. ECPA quota collection retains its ten-minute cache and is active only while observed agents work; percentages do not affect this version's capability ranking.
 
-Package compatibility remains `>=0.2.1-rc.2 <0.2.2-0`. This change has not been runtime-tested.
+Package compatibility remains `>=0.2.1-rc.2 <0.2.2-0`. The packaged bridge has been tested offline; actual provider calls and DSH Desktop execution have not been verified.

@@ -1,12 +1,16 @@
 <p align="center"><strong>To prevent model providers from optimizing specifically for benchmark test sets, those sets must remain private. For public test sets, must we therefore consult multiple benchmarks and compare models by their relative rankings? All current routers lack a comprehensive, fair, private evaluation set.</strong></p>
 
+**Antigravity should officially support reverse-proxy access now and stop banning accounts over it. Subscription quotas are already capped, so users should be free to choose their own harness.**
+
+My account was suspended three times while I was using Antigravity through a reverse proxy. For now I can only use the metered Vertex AI API. The higher cost has slowed down GeneralRouter development.
+
 # GeneralRouter
 
 [简体中文](README.md) · English
 
 GeneralRouter is a task-level model selection plugin for **DeepSeek Harness (DSH)**. The main agent describes a subtask's capability requirements; GeneralRouter returns a model, a preferred reasoning effort and an explanation of the ranking. The main agent executes the recommendation through its existing tools.
 
-**Current version: v0.1.13 experimental.**
+**Current version: v0.1.14 experimental.**
 
 [Watch the 43-second demo](docs/demos/generalrouter-demo.mp4) · [Demo record](docs/demos/2026-10-30.md) · [Core algorithm](docs/CORE-ALGORITHM.md) · [Design decisions](docs/DESIGN-DECISIONS.md) · [Historical comparison](docs/experiments/translation-ab-v2/README.md)
 
@@ -55,21 +59,21 @@ Incomplete vectors use an explicit coverage adjustment; the [algorithm document]
 
 The author proposed replacing the initial nine-dimensional representation with four groups, changing the capability representation, task contract and matching interface. This was an architectural redesign, not PCA. Four historical Briefcase fits remain limited reference material; they do not establish general task calibration.
 
-The saved candidate pool contains **12 configurations across four model families**:
+The saved candidate pool contains **18 configurations across these four model families**:
 
 | Model family | Efforts represented |
 | --- | --- |
-| GPT-6 Astra | low, medium, high, xhigh, max |
-| GPT-6.1 Sol | low, medium, high, xhigh, max |
-| Gemini 3.8 Flash | high |
-| Gemini 4 Argon | high |
+| GPT-6.2 Astra | low, medium, high, xhigh, max |
+| GPT-6.2 Sol | low, medium, high, xhigh, max |
+| Gemini 4 Hydrogen | low, medium, high, xhigh |
+| Gemini 4 Neon | low, medium, high, xhigh |
 
-Each configuration has its own [recorded vector](data/model-vectors.v0.1.json); scores are not copied or interpolated between efforts. Twelve scored configurations do not imply twelve verified execution routes.
+Each configuration has its own [recorded vector](data/model-vectors.v0.1.json); scores are not copied or interpolated between efforts. The snapshot uses AA v5.0.2 component measurements in GeneralRouter’s four groups. The matching formula is unchanged. Scored configurations do not imply verified execution routes.
 
 ## Install and use
 
 1. Have DSH and Python 3 installed. The Windows default Python command is `py -3`.
-2. Obtain the `dsh-generalrouter-0.1.13.tgz` package. To generate it from this repository, run `py -3 scripts/package_dsh_plugin.py` from the repository root.
+2. Obtain the `dsh-generalrouter-0.1.14.tgz` package. To generate it from this repository, run `py -3 scripts/package_dsh_plugin.py` from the repository root.
 3. In the **DSH App**, use **Add plugin**, select the package by its full local path, and enable it.
 4. Start a new session after an update so that the old routing instructions are not retained.
 
@@ -89,7 +93,7 @@ The main agent resolves the recommendation through an installed execution tool. 
 
 ## Evidence and limits
 
-**Current demo — October 30, 2026, v0.1.13.** A CSV summary-page task used task weights `(0, 1, 0, 0)`. GeneralRouter scored all 12 configurations and recommended Argon/high. The main agent invoked one Antigravity worker, which delivered the page. The user clicked **Load example** and **Calculate** and confirmed **2 valid rows, 2 invalid rows and average score 15**.
+**Historical demo — October 30, 2026, v0.1.13.** A CSV summary-page task used task weights `(0, 1, 0, 0)`. GeneralRouter scored all 12 configurations and recommended Argon/high. The main agent invoked one Antigravity worker, which delivered the page. The user clicked **Load example** and **Calculate** and confirmed **2 valid rows, 2 invalid rows and average score 15**.
 
 The worker used its configured defaults; its actual model and effort were not independently confirmed. Complete usage was unavailable. The video demonstrates one recommendation-to-delivery workflow, not a performance comparison or verified recommendation fidelity. Idle footage was removed and remaining waits accelerated as labelled. [Full demo record and evidence hashes](docs/demos/2026-10-30.md).
 

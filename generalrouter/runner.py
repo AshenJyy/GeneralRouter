@@ -16,14 +16,20 @@ class GeneralRouter:
         self.skill = PlannerSkill(config["skill_dir"])
         self.candidates, self.model_snapshot = load_candidates(config["models_file"])
         reference_normalization = self.skill.calibration["snapshot"]["normalization"]
-        if reference_normalization != self.model_snapshot["normalization"]:
-            raise ValueError("Task references and candidate profiles use different capability derivations")
+        self.reference_compatible = reference_normalization == self.model_snapshot["normalization"]
 
     def route(self, profile: dict[str, Any], *, original_request: str = "") -> dict[str, Any]:
         """Return selected models; the caller retains ownership of actual calls."""
         normalized = self.skill.normalize(profile)
         jobs = []
         for task in normalized["tasks"]:
+            if not self.reference_compatible and task["weight_source"] in (
+                "aa_calibrated_anchor", "estimated_from_aa_anchor",
+            ):
+                raise ValueError(
+                    "Historical AA fitted weights use different benchmark components. "
+                    "For the current candidate snapshot, use planner_estimated or uncalibrated."
+                )
             ranking = rank_models(
                 task,
                 self.candidates,

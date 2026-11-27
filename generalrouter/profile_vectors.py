@@ -2,7 +2,7 @@
 
 These are project-derived groups using AA's within-category proportions. They
 are not AA's separate Coding/Agentic indices, and do not calibrate task weights.
-The existing nine-dimensional router uses a different schema and is unchanged.
+Legacy snapshots keep their original benchmark definitions.
 """
 
 from __future__ import annotations
@@ -39,6 +39,11 @@ COMPONENT_PATHS = {
     "aa_lcr": ("lcr",),
     "hle": ("hle",),
     "critpt": ("critpt",),
+    "terminalbench_4_1": ("terminalBench41",),
+    "frontiercode_2_0": ("frontierCode20",),
+    "hle_diamond": ("hleDiamond",),
+    "critpt_v2_hard": ("critptAgenticHard",),
+    "terminalbench_science": ("terminalBenchScience",),
 }
 
 # Original Intelligence component weights are used only *within* each group.
@@ -59,13 +64,19 @@ CATEGORY_COMPONENTS = {
     "scientific_reasoning": (("hle", 0.10), ("critpt", 0.10)),
 }
 
-CATEGORY_TOTALS = {
-    "agentic": 0.30,
-    "coding": 0.20,
-    "knowledge_document": 0.30,
-    "scientific_reasoning": 0.20,
+# v5.0.2 kept separate from legacy snapshots: never alias different tests.
+V5_CATEGORY_COMPONENTS = {
+    "agentic": (("briefcase_elo", 0.15), ("automationbench", 0.05)),
+    "coding": (("terminalbench_4_1", 0.10), ("frontiercode_2_0", 0.15)),
+    "knowledge_document": (
+        ("omniscience_accuracy", 0.10),
+        ("omniscience_nonhallucination_rate", 0.05),
+        ("gdp_pdf_all_pass", 0.05),
+    ),
+    "scientific_reasoning": (
+        ("hle_diamond", 0.10), ("critpt_v2_hard", 0.10), ("terminalbench_science", 0.15),
+    ),
 }
-
 
 def _object(value: Any, label: str) -> dict:
     if not isinstance(value, dict):
@@ -134,11 +145,19 @@ def _normalize(component: str, value: Any, aa_id: str) -> float | None:
     return numeric
 
 
-def _categories(normalized: dict) -> dict:
+def _category_total(groups: dict, dimension: str) -> float:
+    if groups is CATEGORY_COMPONENTS:
+        # Keep legacy serialized metadata and the reference-fit binding exact.
+        return {"agentic": 0.30, "coding": 0.20, "knowledge_document": 0.30,
+                "scientific_reasoning": 0.20}[dimension]
+    return math.fsum(weight for _, weight in groups[dimension])
+
+
+def _categories(normalized: dict, groups: dict) -> dict:
     result = {}
     for dimension in DIMENSION_ORDER:
-        components = CATEGORY_COMPONENTS[dimension]
-        total = CATEGORY_TOTALS[dimension]
+        components = groups[dimension]
+        total = _category_total(groups, dimension)
         missing = [name for name, _ in components if normalized[name] is None]
         known_weight = math.fsum(
             weight for name, weight in components if normalized[name] is not None
@@ -160,7 +179,7 @@ def _categories(normalized: dict) -> dict:
     return result
 
 
-def _profile(candidate: dict, row: dict | None) -> dict:
+def _profile(candidate: dict, row: dict | None, groups: dict) -> dict:
     aa_id = candidate["aa_id"]
     source_status = row["status"] if row is not None else "not_retrieved"
     raw = row.get("raw") if row is not None else None
@@ -171,7 +190,11 @@ def _profile(candidate: dict, row: dict | None) -> dict:
     raw_components = {}
     normalized_components = {}
     component_sources = {}
+    required = {name for parts in groups.values() for name, _ in parts}
+    required.add("omniscience_hallucination_rate")
     for component in COMPONENT_PATHS:
+        if component not in required:
+            continue
         value, source = _component(record, component, aa_id)
         raw_components[component] = value
         normalized_components[component] = _normalize(component, value, aa_id)
@@ -191,7 +214,7 @@ def _profile(candidate: dict, row: dict | None) -> dict:
         "transform": "1 - omniscience_hallucination_rate",
     }
 
-    categories = _categories(normalized_components)
+    categories = _categories(normalized_components, groups)
     capabilities = {dimension: categories[dimension]["score"] for dimension in DIMENSION_ORDER}
     intelligence = record.get("intelligenceIndex")
     if intelligence is not None:
@@ -270,6 +293,13 @@ def build_profiles(candidates: dict, snapshot: dict) -> dict:
     _object(snapshot, "snapshot")
     if snapshot.get("schema_version") != "aa-component-snapshot.v1":
         raise ValueError("Expected an aa-component-snapshot.v1 snapshot")
+    benchmark_version = snapshot.get("benchmark_version", "aa_legacy")
+    if benchmark_version == "aa_legacy":
+        groups = CATEGORY_COMPONENTS
+    elif benchmark_version == "aa_v5_0_2":
+        groups = V5_CATEGORY_COMPONENTS
+    else:
+        raise ValueError(f"Unsupported benchmark version: {benchmark_version}")
     configurations = candidates.get("configurations")
     rows = snapshot.get("models")
     if not isinstance(configurations, list):
@@ -308,19 +338,20 @@ def build_profiles(candidates: dict, snapshot: dict) -> dict:
         if aa_id in seen:
             raise ValueError(f"Duplicate candidate AA model ID: {aa_id}")
         seen.add(aa_id)
-        profiles.append(_profile(candidate, rows_by_id.get(aa_id)))
+        profiles.append(_profile(candidate, rows_by_id.get(aa_id), groups))
 
     return {
         "schema_version": "generalrouter-model-vectors.v1",
         "dimension_order": list(DIMENSION_ORDER),
         "derivation": {
             "kind": "project_derived_aa_component_groups",
+            **({"benchmark_version": benchmark_version} if benchmark_version != "aa_legacy" else {}),
             "elo_normalization": "clamp((Elo - 500) / 2000, 0, 1)",
             "rate_normalization": "AA raw fractions in [0, 1]; no inferred percentage conversion",
             "missing_policy": "any missing component makes its category null; keep weighted coverage",
             "category_component_weights": {
-                name: {component: weight / CATEGORY_TOTALS[name] for component, weight in parts}
-                for name, parts in CATEGORY_COMPONENTS.items()
+                name: {component: weight / _category_total(groups, name) for component, weight in parts}
+                for name, parts in groups.items()
             },
             "official_independent_coding_agentic_indices": False,
             "task_weight_calibration": False,
