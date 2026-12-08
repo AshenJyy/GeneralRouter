@@ -149,7 +149,11 @@ export function apply(ctx, config = {}) {
   const bindings = new Map()
   const diagnostics = new Map()
   const linkedChildren = new Map()
-  const delegationTools = new Set(['subagent', 'subagent_codex', 'subagent_antigravity'])
+  // rc.5 catalogs each child under a sibling-unique leaf name; delegation
+  // results report the slash-separated path from the root instead of an id.
+  const childNames = new Map()
+  const catalogChildren = new Map()
+  const delegationTools = new Set(['subagent', 'subagent_codex', 'subagent_antigravity', 'subagent_cursor', 'subagent_grok', 'subagent_opencode'])
   if (config.delegationToolName) delegationTools.add(config.delegationToolName)
   let queue = Promise.resolve()
   let quotaTimer
@@ -263,6 +267,22 @@ export function apply(ctx, config = {}) {
   ctx.on('session/event', (session, event) => {
     if (!session.isOwnSeq(event.seq)) return
     const state = stateFor(session)
+    if (event.type === 'subagent/catalog') {
+      const entry = event.data
+      if (typeof entry?.childId === 'string' && entry.childId) {
+        let ids = catalogChildren.get(session.id)
+        if (!ids) { ids = new Set(); catalogChildren.set(session.id, ids) }
+        ids.add(entry.childId)
+        if (typeof entry.name === 'string' && entry.name) childNames.set(`${session.id}:${entry.name}`, entry.childId)
+        const runId = rootFor(state)
+        if (runId) {
+          linkedChildren.set(entry.childId, runId)
+          const child = states.get(entry.childId)
+          if (child) flushState(child)
+        }
+      }
+      return
+    }
     if (event.type === 'request/header') state.route = { ...event.data.header.config }
     if (event.type === 'llm/retry-started') {
       const key = `${event.data.turn}:${event.data.step}`
@@ -291,11 +311,15 @@ export function apply(ctx, config = {}) {
     if (!exec.agent || !delegationTools.has(exec.name)) return
     const runId = rootFor(stateFor(exec.agent.session))
     if (!runId) return
-    const childId = result.value?.subagentId
-    if (typeof childId === 'string' && childId) {
-      linkedChildren.set(childId, runId)
-      const child = states.get(childId)
-      if (child) flushState(child)
+    // Since 0.2.2 the delegation result carries the activation name, not
+    // subagentId. Resolve it through the creator's catalog; unnamed ancestry
+    // falls back to the child Session id as the reported name.
+    const reported = result.value?.name
+    let childId
+    if (typeof reported === 'string' && reported) {
+      const leaf = reported.slice(reported.lastIndexOf('/') + 1)
+      childId = childNames.get(`${exec.agent.session.id}:${leaf}`)
+      if (!childId && catalogChildren.get(exec.agent.session.id)?.has(reported)) childId = reported
     }
     void enqueue({ action: 'observe_tool', run_id: runId, observation: {
       call_id: exec.callId, tool_name: exec.name,
