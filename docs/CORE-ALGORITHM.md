@@ -1,6 +1,6 @@
 # Core algorithm: capability vectors, task weights and matching
 
-This document describes the v0.1.14 implementation. The scoring formula remains unchanged from v0.1.7: convert recorded benchmark components into comparable capability groups, obtain an explicit task-weight profile, and rank configurations while keeping missing evidence visible. Router returns a model/effort recommendation; the main agent owns tool choice, execution and same-model repair with a fresh worker. Earlier execution guards, tickets and admission checks are no longer part of this boundary. A [recorded demonstration](demos/2026-10-30.md) exercised one recommendation-to-plugin delivery workflow, with a user-checked example. It is not a comparative performance experiment or a validation of every execution path.
+This document describes the v0.1.18 implementation. The scoring formula remains unchanged from v0.1.7: convert recorded benchmark components into comparable capability groups, obtain an explicit task-weight profile, and rank configurations while keeping missing evidence visible. Router returns a model/effort recommendation; the main agent owns tool choice, execution and same-model repair with a fresh worker. Earlier execution guards, tickets and admission checks are no longer part of this boundary. A [recorded demonstration](demos/2026-10-30.md) exercised one recommendation-to-plugin delivery workflow, with a user-checked example. It is not a comparative performance experiment or a validation of every execution path.
 
 The benchmark measurements and category proportions come from retained Artificial Analysis (AA) material. The grouping, fixed transforms, missing-data policy, task-profile contract and routing calculation are implemented in this project. Weighted averages, dot products and ridge regression are established methods; they are not claimed as new mathematical algorithms.
 
@@ -43,7 +43,7 @@ The current snapshot uses the [AA v5.0.2 benchmark suite](https://artificialanal
 
 Elo values are transformed as above; other components are observed fractions. Older snapshots retain their original definitions: scores are not directly comparable across snapshots with different tests. The original v0.1.13 data and formulas remain in [repository history](https://github.com/AshenJyy/GeneralRouter/tree/80b78943fd11cd59e81f0cc3295e281acb281f1b).
 
-If a required component is absent, its entire category remains `null`. The builder records observed weight coverage and neither fills missing values nor renormalizes a partial category. All 18 configurations in the bundled snapshot have the required components.
+If a required component is absent, its entire category remains `null`. The builder records observed weight coverage and neither fills missing values nor renormalizes a partial category. All 19 configurations in the bundled snapshot have the required components.
 
 Implementation: [`profile_vectors.py`](../generalrouter/profile_vectors.py), especially `_normalize`, `_categories` and `build_profiles`; input [`aa-components.v0.1.json`](../data/aa-components.v0.1.json); output [`model-vectors.v0.1.json`](../data/model-vectors.v0.1.json). The offline builder entry point is [`build_model_vectors.py`](../scripts/build_model_vectors.py).
 
@@ -121,7 +121,7 @@ Implementation: [`matching.py`](../generalrouter/matching.py), `_effective_weigh
 
 From v0.1.13 the highest capability-ranked enabled vector is returned as a model/effort recommendation. Enabled candidates come from the capability dataset. Native allowlists, provider mappings, quota admission, execution state and tickets do not filter the ranking. The core scoring formula above is unchanged.
 
-The main agent resolves that identity through its existing native, Codex or Antigravity tools. It uses a supported corresponding effort, otherwise default with disclosure. Router does not invoke, authorize or prevent those calls. Dependency order and same-model repair with a fresh worker belong to the main agent. No standalone dispatcher callback remains in the core module.
+The main agent resolves that identity through its existing native, Codex or Antigravity tools. Fixed efforts allow a disclosed default. Astra Persistent uses a separate measured vector and requires Responses with the hosted clock and no effort. Router does not invoke, authorize or prevent those calls. Dependency order and same-model repair with a fresh worker belong to the main agent. No standalone dispatcher callback remains in the core module.
 
 Quota percentages are optional reference data, not capacity guarantees or scoring terms. Cost, latency and task difficulty are not current scoring terms. A selection does not establish actual invocation or successful acceptance. Passive DSH usage can omit external plugin workers; reports retain unknowns and describe observed subtotals.
 

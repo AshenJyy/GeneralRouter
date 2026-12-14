@@ -16,7 +16,7 @@ DEFAULTS: dict[str, Any] = {
     "skill_dir": "skills/generalrouter-task-profile",
     "intelligence_prior": 0.40,
     "missing_penalty": 0.25,
-    "preferred_configuration": "gpt-6-2-astra:max",
+    "preferred_configuration": "gpt-6-3-astra:max",
 }
 
 
@@ -69,8 +69,7 @@ def _configuration_preference(value: Any) -> str:
 def execution_hint(candidate: dict[str, Any]) -> dict[str, Any]:
     """Describe the AA selection; the main agent resolves and invokes its tools.
 
-    The profile's reference effort is a preference. The host uses its default
-    when its invocation tool cannot set that effort, and records the mismatch.
+    Fixed efforts allow a disclosed fallback. Persistent requires Responses API support.
     """
     for key in ("id", "name", "slug"):
         if not isinstance(candidate.get(key), str) or not candidate[key].strip():
@@ -87,15 +86,43 @@ def execution_hint(candidate: dict[str, Any]) -> dict[str, Any]:
             flags=re.IGNORECASE,
         )
         preferred_effort = matches[-1].lower() if matches else None
+    persistent = preferred_effort == "persistent"
+    model = candidate.get("api_model")
+    channel = candidate.get("access_channel")
+    options = {}
+    if persistent:
+        if candidate.get("model_family") != "gpt-6-3-astra" or model != "gpt-6.3-astra":
+            raise ValueError("Persistent requires the GPT-6.3 Astra profile")
+        options = {
+            "api": "openai_responses",
+            "request_options": {
+                "model": model,
+                "reasoning": {"experimental": {"persistent": {"deadline": "24h"}}},
+                "tools": [{"type": "clock"}],
+            },
+            "omit_fields": ["reasoning.effort", "reasoning_effort", "truncation"],
+            "unsupported_action": "report_incompatibility",
+        }
+    elif model and channel == "openai_api_platform" and preferred_effort:
+        options = {"api": "openai_responses", "request_options": {
+            "model": model, "reasoning": {"effort": preferred_effort},
+        }}
+    elif model and channel == "vertex_ai" and preferred_effort:
+        options = {"api": "vertex_generate_content", "request_options": {
+            "generationConfig": {"thinkingConfig": {"thinkingLevel": preferred_effort.upper()}},
+        }}
     return {
+        **options,
+        "api_model": model,
+        "reasoning_mode": "persistent" if persistent else "fixed",
         "configuration_id": candidate.get("configuration_id"),
         "aa_id": candidate["id"],
         "aa_name": candidate["name"],
         "aa_slug": candidate["slug"],
         "model_creator": candidate.get("model_creator"),
         "access_channel": candidate.get("access_channel"),
-        "preferred_effort": preferred_effort,
-        "effort_policy": "mapped_if_supported_else_default",
-        "effort_fallback": "default",
+        "preferred_effort": None if persistent else preferred_effort,
+        "effort_policy": "persistent_required" if persistent else "mapped_if_supported_else_default",
+        "effort_fallback": None if persistent else "default",
         "model_resolution": "main_agent",
     }

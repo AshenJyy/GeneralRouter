@@ -13,7 +13,6 @@ from typing import Any
 
 from .config import load_config
 from .ledger import RunLedger, utc_now
-from .quota import QuotaError, QuotaManager
 from .runner import GeneralRouter
 
 
@@ -43,30 +42,6 @@ def _profile_id(run_id: str, digest: str) -> str:
     return "profile-" + hashlib.sha256(binding).hexdigest()[:32]
 
 
-def _window_summary(window: dict) -> dict:
-    return {key: window.get(key) for key in (
-        "id", "reported_label", "window", "remaining_percent", "reset_at", "duration_seconds", "applicability"
-    ) if key in window}
-
-
-def _quota_summary(snapshot: dict, run_id: str) -> dict:
-    accounts = snapshot.get("accounts", {})
-    values = accounts.values() if isinstance(accounts, dict) else accounts
-    return {
-        **{key: snapshot.get(key) for key in (
-            "generated_at", "status", "last_attempt_at", "last_success_at", "stale", "refresh_due_seconds", "error"
-        )},
-        "accounts": [
-            {
-                **{key: account.get(key) for key in ("provider", "status", "models_status", "age_seconds", "stale", "error")},
-                "windows": [_window_summary(window) for window in account.get("windows", [])],
-            }
-            for account in values
-        ],
-        "policy": "reference_only; no execution admission or quota deduction",
-    }
-
-
 def _path(base: Path, value: Any, label: str) -> Path:
     if not isinstance(value, str) or not value.strip():
         raise SetupRequired(f"Configure {label} in the private host configuration.")
@@ -90,18 +65,6 @@ def _merge_config(base: dict, overlay: dict) -> dict:
             result[key] = _merge_config(result[key], value)
         else:
             result[key] = copy.deepcopy(value)
-    return result
-
-
-def _quota_settings(value: Any, base: Path) -> dict:
-    if not isinstance(value, dict):
-        raise SetupRequired("Configure a quota object or quota_file")
-    result = copy.deepcopy(value)
-    connection = result.get("connection", {})
-    if isinstance(connection, dict) and connection.get("management_key_toml_file"):
-        connection["management_key_toml_file"] = str(
-            _path(base, connection["management_key_toml_file"], "management_key_toml_file")
-        )
     return result
 
 
@@ -133,19 +96,15 @@ class HostBridge:
                     raise SetupRequired("The explicitly selected local configuration file does not exist.")
                 continue
             layer = _object_file(path)
-            for field in ("routing_config", "rates_file", "quota_file"):
+            for field in ("routing_config", "rates_file"):
                 if layer.get(field):
                     layer[field] = str(_path(path.parent, layer[field], field))
-            # Account connections are replaced as a unit, never assembled from
-            # a global credential and a different project's partial connection.
-            if "quota_file" in layer or "quota" in layer:
-                self.config.pop("quota_file", None)
-                self.config.pop("quota", None)
-            if "quota" in layer:
-                layer["quota"] = _quota_settings(layer["quota"], path.parent)
+            # Ignore obsolete connection settings without resolving referenced files.
+            layer.pop("quota", None)
+            layer.pop("quota_file", None)
             self.config = _merge_config(self.config, layer)
             self.loaded_config_files.append(str(path))
-        # Shared connection settings must not place every project's ledger next
+        # Shared settings must not place every project's ledger next
         # to the shared configuration. State paths belong to this workspace.
         self.state_dir = _path(self.project_root, self.config.get("state_dir", ".runs/host"), "state_dir")
         if not self.state_dir.is_relative_to(self.project_root):
@@ -166,7 +125,7 @@ class HostBridge:
                         self.routes[identity] = {**self.routes.get(identity, {}), **override}
         except (ValueError, OSError, TypeError):
             self.routes = {}
-        # Usage prices and quota are optional observations, not selection gates.
+        # Usage prices are optional and have no bearing on selection.
         try:
             self.rate_data = (
                 _object_file(Path(self.config["rates_file"])) if self.config.get("rates_file")
@@ -217,24 +176,6 @@ class HostBridge:
             "ledger_reference": self.ledger.path.relative_to(self.project_root).as_posix(),
             "detail_request": "Use detail:true on status/report or match when specific diagnostics are needed.",
         }
-
-    def _quota_snapshot(self, *, refresh: bool = False) -> dict:
-        try:
-            if self.config.get("quota_file"):
-                path = Path(self.config["quota_file"])
-                settings = _quota_settings(_object_file(path), path.parent)
-            elif "quota" in self.config:
-                settings = self.config["quota"]
-            else:
-                settings = _quota_settings(
-                    _object_file(self.runtime_root / "data/quota-policy.example.json"), self.runtime_root / "data"
-                )
-            manager = QuotaManager(settings, self.state_dir / "quota")
-            return _quota_summary(manager.snapshot(refresh=refresh), self.run_id)
-        except Exception:
-            # Quota collection cannot prevent a capability recommendation.
-            return {"status": "unknown", "accounts": [], "policy": "reference_only",
-                    "error": "quota_observation_unavailable"}
 
     def _planner_input(self) -> tuple[dict, str, str]:
         supplied = self.request.get("profile")
@@ -311,8 +252,8 @@ class HostBridge:
             "record_saved": warning is None, "execution_owner": "main_agent",
             "invocation_verified": False, "tasks": tasks,
             "main_agent_instructions": [
-                "Use your existing tools to invoke the selected model. GeneralRouter does not choose a provider or tool, supply dispatch arguments, or authorize execution.",
-                "Use the corresponding effort when the chosen tool supports it; otherwise use default and disclose that fallback.",
+                "Use your existing tools to invoke the selected model. Use selected_model.request_options as API settings. Host credentials, tools and execution remain with the main agent.",
+                "For fixed modes use the supported effort or disclose default. Persistent requires OpenAI Responses with the supplied clock and deadline, no effort, truncation, Conversations or Responses multi-agent. Report incompatibility without downgrading.",
                 "The main agent owns task ordering, worker calls and failures. For repair, start a fresh worker of the same model with the failure evidence; no Router preparation or rematching is needed.",
                 "selection_id is only an optional result-recording link. No marker, ticket, status poll or recording call is required to execute work.",
             ],
@@ -345,7 +286,7 @@ class HostBridge:
                 raise BridgeError("selection_not_found", "The optional result link has no saved selection. Execution is not blocked by this recording error.")
             result = {"execution_status": execution, "acceptance_status": acceptance,
                       "summary": summary, "evidence": evidence, "source": "main_agent_reported", "at": utc_now()}
-            for key in ("tool_name", "provider", "model", "effort", "child_session_id"):
+            for key in ("tool_name", "provider", "model", "effort", "reasoning_mode", "child_session_id"):
                 value = self.request.get(key)
                 if value is not None:
                     if not isinstance(value, str) or not value.strip():
@@ -382,12 +323,7 @@ class HostBridge:
                         for identity, task in state.get("tasks", {}).items()}
         return {"ok": True, "status": "selection_only", "run_id": self.run_id,
                 "records": progress, "execution_owner": "main_agent",
-                "quota": self._quota_snapshot(refresh=self.request.get("refresh") is True),
                 "diagnostics": self._diagnostics_reference()}
-
-    def refresh_quota(self) -> dict:
-        snapshot = self._quota_snapshot(refresh=True)
-        return {"ok": True, "status": "quota_reference", "quota": snapshot}
 
     def report(self) -> dict:
         with self.ledger.edit() as state:
@@ -423,17 +359,6 @@ def _error_response(error: Exception, action: str, stage: str) -> dict:
         code, message = "required_file_missing", "A required local or bundled file is missing."
     elif isinstance(error, OSError):
         code, message = "local_io_failed", "A local file or process operation failed; use the OS error code to diagnose it."
-    elif isinstance(error, QuotaError):
-        safe_quota_errors = {
-            "quota state lock timed out": ("quota_lock_timeout", "Quota records are busy; retry after the current operation."),
-            "quota state is unreadable; existing tickets were preserved": ("quota_state_unreadable", "Quota records could not be read; existing tickets were preserved."),
-            "quota state format is unsupported; existing tickets were preserved": ("quota_state_unsupported", "Quota records use an unsupported format; existing tickets were preserved."),
-            "refresh_interval_seconds must be at least 600": ("quota_refresh_interval_invalid", "The quota refresh interval must be at least 600 seconds."),
-            "minimum_remaining_percent must be between 0 and 100, excluding 100": ("quota_minimum_invalid", "minimum_remaining_percent must be at least 0 and below 100."),
-            "management_key_not_configured": ("management_key_not_configured", "The management key source is not configured."),
-            "local_management_key_source_unreadable": ("management_key_source_unreadable", "The configured management key source could not be read."),
-        }
-        code, message = safe_quota_errors.get(str(error), ("quota_operation_failed", "The quota operation failed; inspect the cached quota status and connection settings."))
     elif type(error).__name__ == "ProfileError":
         code, message = "profile_contract_invalid", "The profile does not satisfy task-profile.v3 or its recorded reference rules."
         raw = str(error)
@@ -511,7 +436,7 @@ def main() -> int:
         if not isinstance(request, dict):
             raise BridgeError("request_object_required", "The host request must be a JSON object.")
         requested_action = request.get("action", "match")
-        if requested_action not in ("match", "record_result", "observe_tool", "status", "refresh_quota", "record_usage", "report"):
+        if requested_action not in ("match", "record_result", "observe_tool", "status", "record_usage", "report"):
             raise BridgeError("unsupported_action", "The requested host action is not supported.")
         action = requested_action
         stage = "load_host_configuration"

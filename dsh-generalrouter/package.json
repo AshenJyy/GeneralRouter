@@ -1,17 +1,17 @@
 {
   "name": "dsh-generalrouter",
-  "version": "0.1.15",
-  "description": "Model recommendations and passive usage observation for DeepSeek Harness Desktop 0.2.2 (from rc.5)",
+  "version": "0.1.18",
+  "description": "Model recommendations and passive usage observation for DeepSeek Harness Desktop",
   "type": "module",
   "main": "index.mjs",
   "files": ["index.mjs", "recording-diagnostics.mjs", "cordis.patch.yml", "runtime/", "examples/", "Install-Desktop.ps1", "README.zh-CN.md"],
   "keywords": ["dsh-plugin", "deepseek-harness", "model-routing"],
   "exports": { ".": "./index.mjs", "./package.json": "./package.json", "./cordis.patch.yml": "./cordis.patch.yml" },
-  "engines": { "dsh": ">=0.2.2-rc.5 <0.2.3-0" },
+  "engines": { "dsh": "*" },
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5 <0.2.3-0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.5 <0.2.3-0",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-llm": "*",
     "@deepseek-ai/schemastery": "~3.19.0"
   },
   "peerDependenciesMeta": {

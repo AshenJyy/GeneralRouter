@@ -122,7 +122,8 @@ def load_candidates(path: str | Path) -> tuple[list[dict], dict]:
                 "identity": profile.get("identity"),
                 "derived_categories": profile.get("derived_categories"),
                 "recorded_effort": profile.get("recorded_effort"),
-                "effort_policy": "mapped_if_supported_else_default",
+                "effort_policy": profile.get("effort_policy", "mapped_if_supported_else_default"),
+                "api_model": profile.get("api_model"),
             }
         )
 

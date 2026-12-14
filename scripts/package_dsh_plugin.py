@@ -32,7 +32,6 @@ def public_files() -> list[tuple[Path, str]]:
     ]
     files += [
         (PROJECT / "host.example.json", "examples/host.example.json"),
-        (PROJECT / "data/quota-policy.example.json", "examples/quota-policy.example.json"),
         (PROJECT / "config.example.json", "runtime/config.example.json"),
     ]
     files += [
@@ -41,7 +40,6 @@ def public_files() -> list[tuple[Path, str]]:
             "model-vectors.v0.1.json",
             "model-call-mappings.v0.1.json",
             "api-equivalent-rates.v0.1.json",
-            "quota-policy.example.json",
         )
     ]
     for path in sorted((PROJECT / "generalrouter").glob("*.py")):

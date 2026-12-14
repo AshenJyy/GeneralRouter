@@ -1,142 +1,150 @@
 {
   "schema_version": "generalrouter-model-call-mappings.v1",
-  "recorded_on": "2026-11-27",
-  "default_dsh_provider": "easy-cliproxyapi",
-  "effort_policy": "mapped_if_supported_else_default",
+  "recorded_on": "2026-12-13",
+  "effort_policy": "Fixed effort when supported. Persistent is a separate mode without effort or fallback.",
   "routes": {
-    "gpt-6-2-astra:low": {
+    "gpt-6-3-astra:low": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
-      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "low",
-      "pricing_id": "gpt-6-2-astra:low"
+      "pricing_id": "gpt-6-3-astra:low"
     },
-    "gpt-6-2-astra:medium": {
+    "gpt-6-3-astra:medium": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
-      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "medium",
-      "pricing_id": "gpt-6-2-astra:medium"
+      "pricing_id": "gpt-6-3-astra:medium"
     },
-    "gpt-6-2-astra:high": {
+    "gpt-6-3-astra:high": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
-      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "high",
-      "pricing_id": "gpt-6-2-astra:high"
+      "pricing_id": "gpt-6-3-astra:high"
     },
-    "gpt-6-2-astra:xhigh": {
+    "gpt-6-3-astra:xhigh": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
-      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "xhigh",
-      "pricing_id": "gpt-6-2-astra:xhigh"
+      "pricing_id": "gpt-6-3-astra:xhigh"
     },
-    "gpt-6-2-astra:max": {
+    "gpt-6-3-astra:max": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
-      "model": "gpt-6.2-astra",
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "max",
-      "pricing_id": "gpt-6-2-astra:max"
+      "pricing_id": "gpt-6-3-astra:max"
     },
     "gpt-6-2-sol:low": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "openai",
       "model": "gpt-6.2-sol",
       "reasoning_effort": "low",
       "pricing_id": "gpt-6-2-sol:low"
     },
     "gpt-6-2-sol:medium": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "openai",
       "model": "gpt-6.2-sol",
       "reasoning_effort": "medium",
       "pricing_id": "gpt-6-2-sol:medium"
     },
     "gpt-6-2-sol:high": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "openai",
       "model": "gpt-6.2-sol",
       "reasoning_effort": "high",
       "pricing_id": "gpt-6-2-sol:high"
     },
     "gpt-6-2-sol:xhigh": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "openai",
       "model": "gpt-6.2-sol",
       "reasoning_effort": "xhigh",
       "pricing_id": "gpt-6-2-sol:xhigh"
     },
     "gpt-6-2-sol:max": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "openai",
       "model": "gpt-6.2-sol",
       "reasoning_effort": "max",
       "pricing_id": "gpt-6-2-sol:max"
     },
     "gemini-4-hydrogen:low": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-hydrogen",
       "reasoning_effort": "low",
       "pricing_id": "gemini-4-hydrogen:low"
     },
     "gemini-4-hydrogen:medium": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-hydrogen",
       "reasoning_effort": "medium",
       "pricing_id": "gemini-4-hydrogen:medium"
     },
     "gemini-4-hydrogen:high": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-hydrogen",
       "reasoning_effort": "high",
       "pricing_id": "gemini-4-hydrogen:high"
     },
     "gemini-4-hydrogen:xhigh": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-hydrogen",
       "reasoning_effort": "xhigh",
       "pricing_id": "gemini-4-hydrogen:xhigh"
     },
     "gemini-4-neon:low": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-neon",
       "reasoning_effort": "low",
       "pricing_id": "gemini-4-neon:low"
     },
     "gemini-4-neon:medium": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-neon",
       "reasoning_effort": "medium",
       "pricing_id": "gemini-4-neon:medium"
     },
     "gemini-4-neon:high": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-neon",
       "reasoning_effort": "high",
       "pricing_id": "gemini-4-neon:high"
     },
     "gemini-4-neon:xhigh": {
       "enabled": true,
-      "provider": "easy-cliproxyapi",
+      "provider": "vertex",
       "model": "gemini-4-neon",
       "reasoning_effort": "xhigh",
       "pricing_id": "gemini-4-neon:xhigh"
+    },
+    "gpt-6-3-astra:persistent": {
+      "enabled": true,
+      "model": "gpt-6.3-astra",
+      "reasoning_mode": "persistent",
+      "pricing_id": "gpt-6-3-astra:persistent",
+      "provider": "openai"
     }
   },
   "sources": [
     "https://developers.openai.com/api/docs/models",
-    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4"
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4",
+    "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+    "https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking"
   ],
   "notes": [
-    "Model IDs and effort levels are vendor-documented. The provider value is the existing DSH configuration convention for usage attribution, not proof that any local invocation or subscription has access.",
-    "The main agent resolves tools and model availability; an unsupported effort falls back to the model default. No live invocation was performed."
+    "Provider names are usage attribution defaults. Override routes for host-specific aliases.",
+    "Credentials and execution belong to the host. Persistent requires Responses API support."
   ]
 }

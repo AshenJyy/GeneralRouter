@@ -35,20 +35,21 @@
     "official_independent_coding_agentic_indices": false,
     "task_weight_calibration": false,
     "intelligence_index_used_as_component": false,
-    "runtime_effort_mapping": "not performed; mapped_if_supported_else_default"
+    "runtime_effort_mapping": "not performed; see individual profile policies"
   },
   "profiles": [
     {
-      "configuration_id": "gpt-6-2-astra:low",
-      "aa_id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
-      "aa_name": "GPT-6.2 Astra (Low)",
-      "aa_slug": "gpt-6-2-astra-low",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:low",
+      "aa_id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+      "aa_name": "GPT-6.3 Astra (Low)",
+      "aa_slug": "gpt-6-3-astra-low",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra",
       "dimension_order": [
         "agentic",
         "coding",
@@ -56,16 +57,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.3735867994328632,
-        "coding": 0.4000179797979798,
-        "knowledge_document": 0.48366624329664126,
-        "scientific_reasoning": 0.528938775510204
+        "agentic": 0.4126248208311098,
+        "coding": 0.3334419696969698,
+        "knowledge_document": 0.4988091397849463,
+        "scientific_reasoning": 0.47644897959183674
       },
       "vector": [
-        0.3735867994328632,
-        0.4000179797979798,
-        0.48366624329664126,
-        0.528938775510204
+        0.4126248208311098,
+        0.3334419696969698,
+        0.4988091397849463,
+        0.47644897959183674
       ],
       "derived_categories": {
         "agentic": {
@@ -79,7 +80,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.3735867994328632,
+          "score": 0.4126248208311098,
           "status": "complete"
         },
         "coding": {
@@ -93,7 +94,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.4000179797979798,
+          "score": 0.3334419696969698,
           "status": "complete"
         },
         "knowledge_document": {
@@ -109,7 +110,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.48366624329664126,
+          "score": 0.4988091397849463,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -125,34 +126,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.528938775510204,
+          "score": 0.47644897959183674,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1039.08,
-        "automationbench": 0.6857271977314532,
-        "omniscience_accuracy": 0.6063333333333333,
-        "omniscience_hallucination_rate": 0.5580016934801016,
-        "gdp_pdf_all_pass": 0.28,
-        "terminalbench_4_1": 0.51010101010101,
-        "frontiercode_2_0": 0.326629292929293,
-        "hle_diamond": 0.477,
-        "critpt_v2_hard": 0.61,
-        "terminalbench_science": 0.509523809523809
+        "briefcase_elo": 1168.4,
+        "automationbench": 0.6478992833244388,
+        "omniscience_accuracy": 0.5866666666666667,
+        "omniscience_hallucination_rate": 0.5120967741935484,
+        "gdp_pdf_all_pass": 0.334,
+        "terminalbench_4_1": 0.484848484848485,
+        "frontiercode_2_0": 0.232504292929293,
+        "hle_diamond": 0.459,
+        "critpt_v2_hard": 0.58,
+        "terminalbench_science": 0.419047619047619
       },
       "normalized_components": {
-        "briefcase_elo": 0.26953999999999995,
-        "automationbench": 0.6857271977314532,
-        "omniscience_accuracy": 0.6063333333333333,
-        "omniscience_hallucination_rate": 0.5580016934801016,
-        "gdp_pdf_all_pass": 0.28,
-        "terminalbench_4_1": 0.51010101010101,
-        "frontiercode_2_0": 0.326629292929293,
-        "hle_diamond": 0.477,
-        "critpt_v2_hard": 0.61,
-        "terminalbench_science": 0.509523809523809,
-        "omniscience_nonhallucination_rate": 0.44199830651989835
+        "briefcase_elo": 0.33420000000000005,
+        "automationbench": 0.6478992833244388,
+        "omniscience_accuracy": 0.5866666666666667,
+        "omniscience_hallucination_rate": 0.5120967741935484,
+        "gdp_pdf_all_pass": 0.334,
+        "terminalbench_4_1": 0.484848484848485,
+        "frontiercode_2_0": 0.232504292929293,
+        "hle_diamond": 0.459,
+        "critpt_v2_hard": 0.58,
+        "terminalbench_science": 0.419047619047619,
+        "omniscience_nonhallucination_rate": 0.4879032258064516
       },
       "component_sources": {
         "briefcase_elo": {
@@ -264,21 +265,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 45.6504174923967,
+        "value": 43.2449427404596,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
-          "aa_name": "GPT-6.2 Astra (Low)",
-          "aa_slug": "gpt-6-2-astra-low"
+          "aa_id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+          "aa_name": "GPT-6.3 Astra (Low)",
+          "aa_slug": "gpt-6-3-astra-low"
         },
         "recorded": {
-          "aa_id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
-          "aa_name": "GPT-6.2 Astra (Low)",
-          "aa_slug": "gpt-6-2-astra-low"
+          "aa_id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+          "aa_name": "GPT-6.3 Astra (Low)",
+          "aa_slug": "gpt-6-3-astra-low"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -291,20 +292,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "996e3cd16a22537ba2d99d928918f67a4e4b0a9442742e8b8f90a4ba05ffceb0",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "retrieved_at_utc": "2026-12-14T03:19:07.447298+00:00",
+        "sha256": "cdae6de82983e4665ad7c2adf0e8217b5f65a01ef53e88d3aa0071e410a0c72e",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
-        "slug": "gpt-6-2-astra-low",
-        "name": "GPT-6.2 Astra (Low)",
+        "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+        "slug": "gpt-6-3-astra-low",
+        "name": "GPT-6.3 Astra (Low)",
         "release": {
-          "slug": "gpt-6-2-astra",
-          "name": "GPT-6.2 Astra",
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "medium",
@@ -324,37 +325,38 @@
           "color": "#1f1f1f",
           "country": "us"
         },
-        "intelligenceIndex": 45.6504174923967,
+        "intelligenceIndex": 43.2449427404596,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1039.08
+            "elo": 1168.4
           }
         },
-        "automationBenchPartialScore": 0.6857271977314532,
-        "terminalBench41": 0.51010101010101,
-        "frontierCode20": 0.326629292929293,
-        "omniscienceAccuracy": 0.6063333333333333,
-        "omniscienceHallucinationRate": 0.5580016934801016,
-        "gdpPdfAllPass": 0.28,
-        "hleDiamond": 0.477,
-        "critptAgenticHard": 0.61,
-        "terminalBenchScience": 0.509523809523809,
+        "automationBenchPartialScore": 0.6478992833244388,
+        "terminalBench41": 0.484848484848485,
+        "frontierCode20": 0.232504292929293,
+        "omniscienceAccuracy": 0.5866666666666667,
+        "omniscienceHallucinationRate": 0.5120967741935484,
+        "gdpPdfAllPass": 0.334,
+        "hleDiamond": 0.459,
+        "critptAgenticHard": 0.58,
+        "terminalBenchScience": 0.419047619047619,
         "price1mInputTokens": 8,
         "cacheHitPrice": 0.4,
         "price1mOutputTokens": 40
       }
     },
     {
-      "configuration_id": "gpt-6-2-astra:medium",
-      "aa_id": "8cec011f-c959-4726-8668-2ee2409a6bca",
-      "aa_name": "GPT-6.2 Astra (Medium)",
-      "aa_slug": "gpt-6-2-astra-medium",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:medium",
+      "aa_id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+      "aa_name": "GPT-6.3 Astra (Medium)",
+      "aa_slug": "gpt-6-3-astra-medium",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra",
       "dimension_order": [
         "agentic",
         "coding",
@@ -362,16 +364,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.5220209510771889,
-        "coding": 0.5157224242424244,
-        "knowledge_document": 0.506484496124031,
-        "scientific_reasoning": 0.6732653061224492
+        "agentic": 0.5503844908772277,
+        "coding": 0.511077575757576,
+        "knowledge_document": 0.5080613591687728,
+        "scientific_reasoning": 0.6648571428571428
       },
       "vector": [
-        0.5220209510771889,
-        0.5157224242424244,
-        0.506484496124031,
-        0.6732653061224492
+        0.5503844908772277,
+        0.511077575757576,
+        0.5080613591687728,
+        0.6648571428571428
       ],
       "derived_categories": {
         "agentic": {
@@ -385,7 +387,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5220209510771889,
+          "score": 0.5503844908772277,
           "status": "complete"
         },
         "coding": {
@@ -399,7 +401,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5157224242424244,
+          "score": 0.511077575757576,
           "status": "complete"
         },
         "knowledge_document": {
@@ -415,7 +417,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.506484496124031,
+          "score": 0.5080613591687728,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -431,34 +433,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.6732653061224492,
+          "score": 0.6648571428571428,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1406.49,
-        "automationbench": 0.7283488043087559,
-        "omniscience_accuracy": 0.6416666666666667,
-        "omniscience_hallucination_rate": 0.5413953488372093,
-        "gdp_pdf_all_pass": 0.284,
-        "terminalbench_4_1": 0.590909090909091,
-        "frontiercode_2_0": 0.46559797979798,
-        "hle_diamond": 0.56,
-        "critpt_v2_hard": 0.675,
-        "terminalbench_science": 0.747619047619048
+        "briefcase_elo": 1485.57,
+        "automationbench": 0.7231829635089111,
+        "omniscience_accuracy": 0.6043333333333333,
+        "omniscience_hallucination_rate": 0.5004212299915753,
+        "gdp_pdf_all_pass": 0.324,
+        "terminalbench_4_1": 0.606060606060606,
+        "frontiercode_2_0": 0.447755555555556,
+        "hle_diamond": 0.562,
+        "critpt_v2_hard": 0.665,
+        "terminalbench_science": 0.733333333333333
       },
       "normalized_components": {
-        "briefcase_elo": 0.453245,
-        "automationbench": 0.7283488043087559,
-        "omniscience_accuracy": 0.6416666666666667,
-        "omniscience_hallucination_rate": 0.5413953488372093,
-        "gdp_pdf_all_pass": 0.284,
-        "terminalbench_4_1": 0.590909090909091,
-        "frontiercode_2_0": 0.46559797979798,
-        "hle_diamond": 0.56,
-        "critpt_v2_hard": 0.675,
-        "terminalbench_science": 0.747619047619048,
-        "omniscience_nonhallucination_rate": 0.4586046511627907
+        "briefcase_elo": 0.492785,
+        "automationbench": 0.7231829635089111,
+        "omniscience_accuracy": 0.6043333333333333,
+        "omniscience_hallucination_rate": 0.5004212299915753,
+        "gdp_pdf_all_pass": 0.324,
+        "terminalbench_4_1": 0.606060606060606,
+        "frontiercode_2_0": 0.447755555555556,
+        "hle_diamond": 0.562,
+        "critpt_v2_hard": 0.665,
+        "terminalbench_science": 0.733333333333333,
+        "omniscience_nonhallucination_rate": 0.49957877000842466
       },
       "component_sources": {
         "briefcase_elo": {
@@ -570,21 +572,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 57.0491302643707,
+        "value": 57.2415063948594,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "8cec011f-c959-4726-8668-2ee2409a6bca",
-          "aa_name": "GPT-6.2 Astra (Medium)",
-          "aa_slug": "gpt-6-2-astra-medium"
+          "aa_id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+          "aa_name": "GPT-6.3 Astra (Medium)",
+          "aa_slug": "gpt-6-3-astra-medium"
         },
         "recorded": {
-          "aa_id": "8cec011f-c959-4726-8668-2ee2409a6bca",
-          "aa_name": "GPT-6.2 Astra (Medium)",
-          "aa_slug": "gpt-6-2-astra-medium"
+          "aa_id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+          "aa_name": "GPT-6.3 Astra (Medium)",
+          "aa_slug": "gpt-6-3-astra-medium"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -597,20 +599,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "996e3cd16a22537ba2d99d928918f67a4e4b0a9442742e8b8f90a4ba05ffceb0",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "retrieved_at_utc": "2026-12-14T03:19:07.447298+00:00",
+        "sha256": "cdae6de82983e4665ad7c2adf0e8217b5f65a01ef53e88d3aa0071e410a0c72e",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
-        "slug": "gpt-6-2-astra-medium",
-        "name": "GPT-6.2 Astra (Medium)",
+        "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+        "slug": "gpt-6-3-astra-medium",
+        "name": "GPT-6.3 Astra (Medium)",
         "release": {
-          "slug": "gpt-6-2-astra",
-          "name": "GPT-6.2 Astra",
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "medium",
@@ -630,37 +632,38 @@
           "color": "#1f1f1f",
           "country": "us"
         },
-        "intelligenceIndex": 57.0491302643707,
+        "intelligenceIndex": 57.2415063948594,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1406.49
+            "elo": 1485.57
           }
         },
-        "automationBenchPartialScore": 0.7283488043087559,
-        "terminalBench41": 0.590909090909091,
-        "frontierCode20": 0.46559797979798,
-        "omniscienceAccuracy": 0.6416666666666667,
-        "omniscienceHallucinationRate": 0.5413953488372093,
-        "gdpPdfAllPass": 0.284,
-        "hleDiamond": 0.56,
-        "critptAgenticHard": 0.675,
-        "terminalBenchScience": 0.747619047619048,
+        "automationBenchPartialScore": 0.7231829635089111,
+        "terminalBench41": 0.606060606060606,
+        "frontierCode20": 0.447755555555556,
+        "omniscienceAccuracy": 0.6043333333333333,
+        "omniscienceHallucinationRate": 0.5004212299915753,
+        "gdpPdfAllPass": 0.324,
+        "hleDiamond": 0.562,
+        "critptAgenticHard": 0.665,
+        "terminalBenchScience": 0.733333333333333,
         "price1mInputTokens": 8,
         "cacheHitPrice": 0.4,
         "price1mOutputTokens": 40
       }
     },
     {
-      "configuration_id": "gpt-6-2-astra:high",
-      "aa_id": "fe959a7a-944c-4ba8-8e41-349712599b39",
-      "aa_name": "GPT-6.2 Astra (High)",
-      "aa_slug": "gpt-6-2-astra-high",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:high",
+      "aa_id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+      "aa_name": "GPT-6.3 Astra (High)",
+      "aa_slug": "gpt-6-3-astra-high",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra",
       "dimension_order": [
         "agentic",
         "coding",
@@ -668,16 +671,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.5910739166034414,
-        "coding": 0.5312765151515149,
-        "knowledge_document": 0.5078696369636965,
-        "scientific_reasoning": 0.7150204081632652
+        "agentic": 0.6139809217647485,
+        "coding": 0.526283686868687,
+        "knowledge_document": 0.5116075268817205,
+        "scientific_reasoning": 0.7246938775510203
       },
       "vector": [
-        0.5910739166034414,
-        0.5312765151515149,
-        0.5078696369636965,
-        0.7150204081632652
+        0.6139809217647485,
+        0.526283686868687,
+        0.5116075268817205,
+        0.7246938775510203
       ],
       "derived_categories": {
         "agentic": {
@@ -691,7 +694,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5910739166034414,
+          "score": 0.6139809217647485,
           "status": "complete"
         },
         "coding": {
@@ -705,7 +708,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5312765151515149,
+          "score": 0.526283686868687,
           "status": "complete"
         },
         "knowledge_document": {
@@ -721,7 +724,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5078696369636965,
+          "score": 0.5116075268817205,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -737,34 +740,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.7150204081632652,
+          "score": 0.7246938775510203,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1569.41,
-        "automationbench": 0.7601806664137661,
-        "omniscience_accuracy": 0.6633333333333333,
-        "omniscience_hallucination_rate": 0.5811881188118811,
-        "gdp_pdf_all_pass": 0.286,
-        "terminalbench_4_1": 0.621212121212121,
-        "frontiercode_2_0": 0.471319444444444,
-        "hle_diamond": 0.659,
-        "critpt_v2_hard": 0.715,
-        "terminalbench_science": 0.752380952380952
+        "briefcase_elo": 1643.49,
+        "automationbench": 0.740688687058994,
+        "omniscience_accuracy": 0.628,
+        "omniscience_hallucination_rate": 0.5295698924731183,
+        "gdp_pdf_all_pass": 0.32,
+        "terminalbench_4_1": 0.641414141414141,
+        "frontiercode_2_0": 0.449530050505051,
+        "hle_diamond": 0.66,
+        "critpt_v2_hard": 0.705,
+        "terminalbench_science": 0.780952380952381
       },
       "normalized_components": {
-        "briefcase_elo": 0.534705,
-        "automationbench": 0.7601806664137661,
-        "omniscience_accuracy": 0.6633333333333333,
-        "omniscience_hallucination_rate": 0.5811881188118811,
-        "gdp_pdf_all_pass": 0.286,
-        "terminalbench_4_1": 0.621212121212121,
-        "frontiercode_2_0": 0.471319444444444,
-        "hle_diamond": 0.659,
-        "critpt_v2_hard": 0.715,
-        "terminalbench_science": 0.752380952380952,
-        "omniscience_nonhallucination_rate": 0.41881188118811885
+        "briefcase_elo": 0.5717450000000001,
+        "automationbench": 0.740688687058994,
+        "omniscience_accuracy": 0.628,
+        "omniscience_hallucination_rate": 0.5295698924731183,
+        "gdp_pdf_all_pass": 0.32,
+        "terminalbench_4_1": 0.641414141414141,
+        "frontiercode_2_0": 0.449530050505051,
+        "hle_diamond": 0.66,
+        "critpt_v2_hard": 0.705,
+        "terminalbench_science": 0.780952380952381,
+        "omniscience_nonhallucination_rate": 0.47043010752688175
       },
       "component_sources": {
         "briefcase_elo": {
@@ -876,21 +879,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 60.2902482358449,
+        "value": 61.0519718589323,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "fe959a7a-944c-4ba8-8e41-349712599b39",
-          "aa_name": "GPT-6.2 Astra (High)",
-          "aa_slug": "gpt-6-2-astra-high"
+          "aa_id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+          "aa_name": "GPT-6.3 Astra (High)",
+          "aa_slug": "gpt-6-3-astra-high"
         },
         "recorded": {
-          "aa_id": "fe959a7a-944c-4ba8-8e41-349712599b39",
-          "aa_name": "GPT-6.2 Astra (High)",
-          "aa_slug": "gpt-6-2-astra-high"
+          "aa_id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+          "aa_name": "GPT-6.3 Astra (High)",
+          "aa_slug": "gpt-6-3-astra-high"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -903,20 +906,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "996e3cd16a22537ba2d99d928918f67a4e4b0a9442742e8b8f90a4ba05ffceb0",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "retrieved_at_utc": "2026-12-14T03:19:07.447298+00:00",
+        "sha256": "cdae6de82983e4665ad7c2adf0e8217b5f65a01ef53e88d3aa0071e410a0c72e",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
-        "slug": "gpt-6-2-astra-high",
-        "name": "GPT-6.2 Astra (High)",
+        "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+        "slug": "gpt-6-3-astra-high",
+        "name": "GPT-6.3 Astra (High)",
         "release": {
-          "slug": "gpt-6-2-astra",
-          "name": "GPT-6.2 Astra",
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "medium",
@@ -936,37 +939,38 @@
           "color": "#1f1f1f",
           "country": "us"
         },
-        "intelligenceIndex": 60.2902482358449,
+        "intelligenceIndex": 61.0519718589323,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1569.41
+            "elo": 1643.49
           }
         },
-        "automationBenchPartialScore": 0.7601806664137661,
-        "terminalBench41": 0.621212121212121,
-        "frontierCode20": 0.471319444444444,
-        "omniscienceAccuracy": 0.6633333333333333,
-        "omniscienceHallucinationRate": 0.5811881188118811,
-        "gdpPdfAllPass": 0.286,
-        "hleDiamond": 0.659,
-        "critptAgenticHard": 0.715,
-        "terminalBenchScience": 0.752380952380952,
+        "automationBenchPartialScore": 0.740688687058994,
+        "terminalBench41": 0.641414141414141,
+        "frontierCode20": 0.449530050505051,
+        "omniscienceAccuracy": 0.628,
+        "omniscienceHallucinationRate": 0.5295698924731183,
+        "gdpPdfAllPass": 0.32,
+        "hleDiamond": 0.66,
+        "critptAgenticHard": 0.705,
+        "terminalBenchScience": 0.780952380952381,
         "price1mInputTokens": 8,
         "cacheHitPrice": 0.4,
         "price1mOutputTokens": 40
       }
     },
     {
-      "configuration_id": "gpt-6-2-astra:xhigh",
-      "aa_id": "592572d5-f789-4106-abbc-fadf2206d10b",
-      "aa_name": "GPT-6.2 Astra (Xhigh)",
-      "aa_slug": "gpt-6-2-astra-xhigh",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:xhigh",
+      "aa_id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+      "aa_name": "GPT-6.3 Astra (Xhigh)",
+      "aa_slug": "gpt-6-3-astra-xhigh",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra",
       "dimension_order": [
         "agentic",
         "coding",
@@ -974,16 +978,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.600128997074798,
-        "coding": 0.5583544949494952,
-        "knowledge_document": 0.511691056910569,
-        "scientific_reasoning": 0.730448979591837
+        "agentic": 0.6328750362060578,
+        "coding": 0.5345431818181822,
+        "knowledge_document": 0.5133787878787879,
+        "scientific_reasoning": 0.7390612244897957
       },
       "vector": [
-        0.600128997074798,
-        0.5583544949494952,
-        0.511691056910569,
-        0.730448979591837
+        0.6328750362060578,
+        0.5345431818181822,
+        0.5133787878787879,
+        0.7390612244897957
       ],
       "derived_categories": {
         "agentic": {
@@ -997,7 +1001,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.600128997074798,
+          "score": 0.6328750362060578,
           "status": "complete"
         },
         "coding": {
@@ -1011,7 +1015,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5583544949494952,
+          "score": 0.5345431818181822,
           "status": "complete"
         },
         "knowledge_document": {
@@ -1027,7 +1031,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.511691056910569,
+          "score": 0.5133787878787879,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -1043,34 +1047,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.730448979591837,
+          "score": 0.7390612244897957,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1593.3,
-        "automationbench": 0.7605659882991926,
-        "omniscience_accuracy": 0.672,
-        "omniscience_hallucination_rate": 0.5772357723577236,
-        "gdp_pdf_all_pass": 0.28,
-        "terminalbench_4_1": 0.661616161616162,
-        "frontiercode_2_0": 0.489513383838384,
-        "hle_diamond": 0.673,
-        "critpt_v2_hard": 0.705,
-        "terminalbench_science": 0.785714285714286
+        "briefcase_elo": 1689.62,
+        "automationbench": 0.7470701448242315,
+        "omniscience_accuracy": 0.6516666666666666,
+        "omniscience_hallucination_rate": 0.5818181818181818,
+        "gdp_pdf_all_pass": 0.332,
+        "terminalbench_4_1": 0.666666666666667,
+        "frontiercode_2_0": 0.446460858585859,
+        "hle_diamond": 0.691,
+        "critpt_v2_hard": 0.71,
+        "terminalbench_science": 0.79047619047619
       },
       "normalized_components": {
-        "briefcase_elo": 0.54665,
-        "automationbench": 0.7605659882991926,
-        "omniscience_accuracy": 0.672,
-        "omniscience_hallucination_rate": 0.5772357723577236,
-        "gdp_pdf_all_pass": 0.28,
-        "terminalbench_4_1": 0.661616161616162,
-        "frontiercode_2_0": 0.489513383838384,
-        "hle_diamond": 0.673,
-        "critpt_v2_hard": 0.705,
-        "terminalbench_science": 0.785714285714286,
-        "omniscience_nonhallucination_rate": 0.4227642276422764
+        "briefcase_elo": 0.59481,
+        "automationbench": 0.7470701448242315,
+        "omniscience_accuracy": 0.6516666666666666,
+        "omniscience_hallucination_rate": 0.5818181818181818,
+        "gdp_pdf_all_pass": 0.332,
+        "terminalbench_4_1": 0.666666666666667,
+        "frontiercode_2_0": 0.446460858585859,
+        "hle_diamond": 0.691,
+        "critpt_v2_hard": 0.71,
+        "terminalbench_science": 0.79047619047619,
+        "omniscience_nonhallucination_rate": 0.4181818181818182
       },
       "component_sources": {
         "briefcase_elo": {
@@ -1182,21 +1186,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 61.762252739159,
+        "value": 62.1655488842943,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "592572d5-f789-4106-abbc-fadf2206d10b",
-          "aa_name": "GPT-6.2 Astra (Xhigh)",
-          "aa_slug": "gpt-6-2-astra-xhigh"
+          "aa_id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+          "aa_name": "GPT-6.3 Astra (Xhigh)",
+          "aa_slug": "gpt-6-3-astra-xhigh"
         },
         "recorded": {
-          "aa_id": "592572d5-f789-4106-abbc-fadf2206d10b",
-          "aa_name": "GPT-6.2 Astra (Xhigh)",
-          "aa_slug": "gpt-6-2-astra-xhigh"
+          "aa_id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+          "aa_name": "GPT-6.3 Astra (Xhigh)",
+          "aa_slug": "gpt-6-3-astra-xhigh"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -1209,20 +1213,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "996e3cd16a22537ba2d99d928918f67a4e4b0a9442742e8b8f90a4ba05ffceb0",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "retrieved_at_utc": "2026-12-14T03:19:07.447298+00:00",
+        "sha256": "cdae6de82983e4665ad7c2adf0e8217b5f65a01ef53e88d3aa0071e410a0c72e",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "592572d5-f789-4106-abbc-fadf2206d10b",
-        "slug": "gpt-6-2-astra-xhigh",
-        "name": "GPT-6.2 Astra (Xhigh)",
+        "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+        "slug": "gpt-6-3-astra-xhigh",
+        "name": "GPT-6.3 Astra (Xhigh)",
         "release": {
-          "slug": "gpt-6-2-astra",
-          "name": "GPT-6.2 Astra",
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "medium",
@@ -1242,37 +1246,38 @@
           "color": "#1f1f1f",
           "country": "us"
         },
-        "intelligenceIndex": 61.762252739159,
+        "intelligenceIndex": 62.1655488842943,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1593.3
+            "elo": 1689.62
           }
         },
-        "automationBenchPartialScore": 0.7605659882991926,
-        "terminalBench41": 0.661616161616162,
-        "frontierCode20": 0.489513383838384,
-        "omniscienceAccuracy": 0.672,
-        "omniscienceHallucinationRate": 0.5772357723577236,
-        "gdpPdfAllPass": 0.28,
-        "hleDiamond": 0.673,
-        "critptAgenticHard": 0.705,
-        "terminalBenchScience": 0.785714285714286,
+        "automationBenchPartialScore": 0.7470701448242315,
+        "terminalBench41": 0.666666666666667,
+        "frontierCode20": 0.446460858585859,
+        "omniscienceAccuracy": 0.6516666666666666,
+        "omniscienceHallucinationRate": 0.5818181818181818,
+        "gdpPdfAllPass": 0.332,
+        "hleDiamond": 0.691,
+        "critptAgenticHard": 0.71,
+        "terminalBenchScience": 0.79047619047619,
         "price1mInputTokens": 8,
         "cacheHitPrice": 0.4,
         "price1mOutputTokens": 40
       }
     },
     {
-      "configuration_id": "gpt-6-2-astra:max",
-      "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
-      "aa_name": "GPT-6.2 Astra (Max)",
-      "aa_slug": "gpt-6-2-astra",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:max",
+      "aa_id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+      "aa_name": "GPT-6.3 Astra (Max)",
+      "aa_slug": "gpt-6-3-astra",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "max",
       "source_effort_label": "Max",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra",
       "dimension_order": [
         "agentic",
         "coding",
@@ -1280,16 +1285,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.6214909576060418,
-        "coding": 0.5308669191919195,
-        "knowledge_document": 0.5196663131848709,
-        "scientific_reasoning": 0.745265306122449
+        "agentic": 0.6601066552544322,
+        "coding": 0.5548184343434341,
+        "knowledge_document": 0.4958237086942573,
+        "scientific_reasoning": 0.7719591836734696
       },
       "vector": [
-        0.6214909576060418,
-        0.5308669191919195,
-        0.5196663131848709,
-        0.745265306122449
+        0.6601066552544322,
+        0.5548184343434341,
+        0.4958237086942573,
+        0.7719591836734696
       ],
       "derived_categories": {
         "agentic": {
@@ -1303,7 +1308,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.6214909576060418,
+          "score": 0.6601066552544322,
           "status": "complete"
         },
         "coding": {
@@ -1317,7 +1322,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5308669191919195,
+          "score": 0.5548184343434341,
           "status": "complete"
         },
         "knowledge_document": {
@@ -1333,7 +1338,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5196663131848709,
+          "score": 0.4958237086942573,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -1349,34 +1354,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.745265306122449,
+          "score": 0.7719591836734696,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1642.32,
-        "automationbench": 0.7724838304241671,
-        "omniscience_accuracy": 0.6856666666666666,
-        "omniscience_hallucination_rate": 0.5906680805938495,
-        "gdp_pdf_all_pass": 0.298,
-        "terminalbench_4_1": 0.646464646464647,
-        "frontiercode_2_0": 0.453801767676768,
-        "hle_diamond": 0.722,
-        "critpt_v2_hard": 0.715,
-        "terminalbench_science": 0.780952380952381
+        "briefcase_elo": 1752.5,
+        "automationbench": 0.7616766210177293,
+        "omniscience_accuracy": 0.6536666666666666,
+        "omniscience_hallucination_rate": 0.6400384985563041,
+        "gdp_pdf_all_pass": 0.316,
+        "terminalbench_4_1": 0.661616161616162,
+        "frontiercode_2_0": 0.483619949494949,
+        "hle_diamond": 0.739,
+        "critpt_v2_hard": 0.72,
+        "terminalbench_science": 0.828571428571429
       },
       "normalized_components": {
-        "briefcase_elo": 0.57116,
-        "automationbench": 0.7724838304241671,
-        "omniscience_accuracy": 0.6856666666666666,
-        "omniscience_hallucination_rate": 0.5906680805938495,
-        "gdp_pdf_all_pass": 0.298,
-        "terminalbench_4_1": 0.646464646464647,
-        "frontiercode_2_0": 0.453801767676768,
-        "hle_diamond": 0.722,
-        "critpt_v2_hard": 0.715,
-        "terminalbench_science": 0.780952380952381,
-        "omniscience_nonhallucination_rate": 0.40933191940615055
+        "briefcase_elo": 0.62625,
+        "automationbench": 0.7616766210177293,
+        "omniscience_accuracy": 0.6536666666666666,
+        "omniscience_hallucination_rate": 0.6400384985563041,
+        "gdp_pdf_all_pass": 0.316,
+        "terminalbench_4_1": 0.661616161616162,
+        "frontiercode_2_0": 0.483619949494949,
+        "hle_diamond": 0.739,
+        "critpt_v2_hard": 0.72,
+        "terminalbench_science": 0.828571428571429,
+        "omniscience_nonhallucination_rate": 0.3599615014436959
       },
       "component_sources": {
         "briefcase_elo": {
@@ -1488,21 +1493,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 62.189304109902,
+        "value": 64.0301395661311,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
-          "aa_name": "GPT-6.2 Astra (Max)",
-          "aa_slug": "gpt-6-2-astra"
+          "aa_id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+          "aa_name": "GPT-6.3 Astra (Max)",
+          "aa_slug": "gpt-6-3-astra"
         },
         "recorded": {
-          "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
-          "aa_name": "GPT-6.2 Astra (Max)",
-          "aa_slug": "gpt-6-2-astra"
+          "aa_id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+          "aa_name": "GPT-6.3 Astra (Max)",
+          "aa_slug": "gpt-6-3-astra"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -1515,20 +1520,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "996e3cd16a22537ba2d99d928918f67a4e4b0a9442742e8b8f90a4ba05ffceb0",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "retrieved_at_utc": "2026-12-14T03:19:07.447298+00:00",
+        "sha256": "cdae6de82983e4665ad7c2adf0e8217b5f65a01ef53e88d3aa0071e410a0c72e",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
-        "slug": "gpt-6-2-astra",
-        "name": "GPT-6.2 Astra (Max)",
+        "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+        "slug": "gpt-6-3-astra",
+        "name": "GPT-6.3 Astra (Max)",
         "release": {
-          "slug": "gpt-6-2-astra",
-          "name": "GPT-6.2 Astra",
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "medium",
@@ -1548,21 +1553,328 @@
           "color": "#1f1f1f",
           "country": "us"
         },
-        "intelligenceIndex": 62.189304109902,
+        "intelligenceIndex": 64.0301395661311,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1642.32
+            "elo": 1752.5
           }
         },
-        "automationBenchPartialScore": 0.7724838304241671,
-        "terminalBench41": 0.646464646464647,
-        "frontierCode20": 0.453801767676768,
-        "omniscienceAccuracy": 0.6856666666666666,
-        "omniscienceHallucinationRate": 0.5906680805938495,
-        "gdpPdfAllPass": 0.298,
-        "hleDiamond": 0.722,
+        "automationBenchPartialScore": 0.7616766210177293,
+        "terminalBench41": 0.661616161616162,
+        "frontierCode20": 0.483619949494949,
+        "omniscienceAccuracy": 0.6536666666666666,
+        "omniscienceHallucinationRate": 0.6400384985563041,
+        "gdpPdfAllPass": 0.316,
+        "hleDiamond": 0.739,
+        "critptAgenticHard": 0.72,
+        "terminalBenchScience": 0.828571428571429,
+        "price1mInputTokens": 8,
+        "cacheHitPrice": 0.4,
+        "price1mOutputTokens": 40
+      }
+    },
+    {
+      "configuration_id": "gpt-6-3-astra:persistent",
+      "aa_id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+      "aa_name": "GPT-6.3 Astra (Persistent)",
+      "aa_slug": "gpt-6-3-astra-persistent",
+      "model_family": "gpt-6-3-astra",
+      "reference_effort": "persistent",
+      "source_effort_label": "Persistent",
+      "access_channel": "openai_api_platform",
+      "routing_enabled": true,
+      "effort_policy": "persistent_required",
+      "api_model": "gpt-6.3-astra",
+      "dimension_order": [
+        "agentic",
+        "coding",
+        "knowledge_document",
+        "scientific_reasoning"
+      ],
+      "capabilities": {
+        "agentic": 0.6500112833990529,
+        "coding": 0.5428669696969698,
+        "knowledge_document": 0.49532263902599544,
+        "scientific_reasoning": 0.756204081632653
+      },
+      "vector": [
+        0.6500112833990529,
+        0.5428669696969698,
+        0.49532263902599544,
+        0.756204081632653
+      ],
+      "derived_categories": {
+        "agentic": {
+          "required_components": [
+            "briefcase_elo",
+            "automationbench"
+          ],
+          "component_weights": {
+            "briefcase_elo": 0.7499999999999999,
+            "automationbench": 0.25
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.6500112833990529,
+          "status": "complete"
+        },
+        "coding": {
+          "required_components": [
+            "terminalbench_4_1",
+            "frontiercode_2_0"
+          ],
+          "component_weights": {
+            "terminalbench_4_1": 0.4,
+            "frontiercode_2_0": 0.6
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.5428669696969698,
+          "status": "complete"
+        },
+        "knowledge_document": {
+          "required_components": [
+            "omniscience_accuracy",
+            "omniscience_nonhallucination_rate",
+            "gdp_pdf_all_pass"
+          ],
+          "component_weights": {
+            "omniscience_accuracy": 0.5,
+            "omniscience_nonhallucination_rate": 0.25,
+            "gdp_pdf_all_pass": 0.25
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.49532263902599544,
+          "status": "complete"
+        },
+        "scientific_reasoning": {
+          "required_components": [
+            "hle_diamond",
+            "critpt_v2_hard",
+            "terminalbench_science"
+          ],
+          "component_weights": {
+            "hle_diamond": 0.28571428571428575,
+            "critpt_v2_hard": 0.28571428571428575,
+            "terminalbench_science": 0.4285714285714286
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.756204081632653,
+          "status": "complete"
+        }
+      },
+      "raw_components": {
+        "briefcase_elo": 1734.44,
+        "automationbench": 0.7483851335962113,
+        "omniscience_accuracy": 0.6623333333333333,
+        "omniscience_hallucination_rate": 0.6633761105626851,
+        "gdp_pdf_all_pass": 0.32,
+        "terminalbench_4_1": 0.636363636363636,
+        "frontiercode_2_0": 0.480535858585859,
+        "hle_diamond": 0.746,
+        "critpt_v2_hard": 0.715,
+        "terminalbench_science": 0.79047619047619
+      },
+      "normalized_components": {
+        "briefcase_elo": 0.61722,
+        "automationbench": 0.7483851335962113,
+        "omniscience_accuracy": 0.6623333333333333,
+        "omniscience_hallucination_rate": 0.6633761105626851,
+        "gdp_pdf_all_pass": 0.32,
+        "terminalbench_4_1": 0.636363636363636,
+        "frontiercode_2_0": 0.480535858585859,
+        "hle_diamond": 0.746,
+        "critpt_v2_hard": 0.715,
+        "terminalbench_science": 0.79047619047619,
+        "omniscience_nonhallucination_rate": 0.3366238894373149
+      },
+      "component_sources": {
+        "briefcase_elo": {
+          "field_path": "briefcaseBreakdown.overall.elo",
+          "checked_paths": [
+            "briefcaseElo",
+            "briefcaseBreakdown.overall.elo"
+          ],
+          "observed_paths": [
+            "briefcaseBreakdown.overall.elo"
+          ],
+          "transform": "clamp((raw - 500) / 2000, 0, 1)"
+        },
+        "automationbench": {
+          "field_path": "automationBenchPartialScore",
+          "checked_paths": [
+            "automationBenchPartialScore"
+          ],
+          "observed_paths": [
+            "automationBenchPartialScore"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "omniscience_accuracy": {
+          "field_path": "omniscienceAccuracy",
+          "checked_paths": [
+            "omniscienceAccuracy",
+            "omniscienceBreakdown.accuracy"
+          ],
+          "observed_paths": [
+            "omniscienceAccuracy"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "omniscience_hallucination_rate": {
+          "field_path": "omniscienceHallucinationRate",
+          "checked_paths": [
+            "omniscienceHallucinationRate",
+            "omniscienceBreakdown.hallucinationRate"
+          ],
+          "observed_paths": [
+            "omniscienceHallucinationRate"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "gdp_pdf_all_pass": {
+          "field_path": "gdpPdfAllPass",
+          "checked_paths": [
+            "gdpPdfAllPass"
+          ],
+          "observed_paths": [
+            "gdpPdfAllPass"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "terminalbench_4_1": {
+          "field_path": "terminalBench41",
+          "checked_paths": [
+            "terminalBench41"
+          ],
+          "observed_paths": [
+            "terminalBench41"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "frontiercode_2_0": {
+          "field_path": "frontierCode20",
+          "checked_paths": [
+            "frontierCode20"
+          ],
+          "observed_paths": [
+            "frontierCode20"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "hle_diamond": {
+          "field_path": "hleDiamond",
+          "checked_paths": [
+            "hleDiamond"
+          ],
+          "observed_paths": [
+            "hleDiamond"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "critpt_v2_hard": {
+          "field_path": "critptAgenticHard",
+          "checked_paths": [
+            "critptAgenticHard"
+          ],
+          "observed_paths": [
+            "critptAgenticHard"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "terminalbench_science": {
+          "field_path": "terminalBenchScience",
+          "checked_paths": [
+            "terminalBenchScience"
+          ],
+          "observed_paths": [
+            "terminalBenchScience"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "omniscience_nonhallucination_rate": {
+          "derived_from": "omniscience_hallucination_rate",
+          "transform": "1 - omniscience_hallucination_rate"
+        }
+      },
+      "source_intelligence_index": {
+        "value": 62.9643205480681,
+        "field_path": "intelligenceIndex",
+        "is_estimated": null,
+        "used_as_component": false
+      },
+      "identity": {
+        "requested": {
+          "aa_id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+          "aa_name": "GPT-6.3 Astra (Persistent)",
+          "aa_slug": "gpt-6-3-astra-persistent"
+        },
+        "recorded": {
+          "aa_id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+          "aa_name": "GPT-6.3 Astra (Persistent)",
+          "aa_slug": "gpt-6-3-astra-persistent"
+        },
+        "name_matches": true,
+        "slug_matches": true,
+        "status": "matching_id_name_slug"
+      },
+      "recorded_effort": {
+        "slug": "persistent",
+        "label": "persistent",
+        "level": 70
+      },
+      "effort_mapping_status": "not_resolved_by_profile_builder",
+      "source": {
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "retrieved_at_utc": "2026-12-14T03:19:07.447298+00:00",
+        "sha256": "cdae6de82983e4665ad7c2adf0e8217b5f65a01ef53e88d3aa0071e410a0c72e",
+        "source_kind": "public_page"
+      },
+      "source_status": "retrieved",
+      "profile_status": "complete",
+      "raw": {
+        "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+        "slug": "gpt-6-3-astra-persistent",
+        "name": "GPT-6.3 Astra (Persistent)",
+        "release": {
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
+          "deprecatedTo": null,
+          "defaultEffort": {
+            "slug": "medium",
+            "label": "medium"
+          }
+        },
+        "effort": {
+          "slug": "persistent",
+          "label": "persistent",
+          "level": 70
+        },
+        "creator": {
+          "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+          "slug": "openai",
+          "name": "OpenAI",
+          "logo": "/img/logos/openai.svg",
+          "color": "#1f1f1f",
+          "country": "us"
+        },
+        "intelligenceIndex": 62.9643205480681,
+        "briefcaseBreakdown": {
+          "overall": {
+            "elo": 1734.44
+          }
+        },
+        "automationBenchPartialScore": 0.7483851335962113,
+        "terminalBench41": 0.636363636363636,
+        "frontierCode20": 0.480535858585859,
+        "omniscienceAccuracy": 0.6623333333333333,
+        "omniscienceHallucinationRate": 0.6633761105626851,
+        "gdpPdfAllPass": 0.32,
+        "hleDiamond": 0.746,
         "critptAgenticHard": 0.715,
-        "terminalBenchScience": 0.780952380952381,
+        "terminalBenchScience": 0.79047619047619,
         "price1mInputTokens": 8,
         "cacheHitPrice": 0.4,
         "price1mOutputTokens": 40
@@ -1576,9 +1888,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol",
       "dimension_order": [
         "agentic",
         "coding",
@@ -1882,9 +2195,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol",
       "dimension_order": [
         "agentic",
         "coding",
@@ -2188,9 +2502,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol",
       "dimension_order": [
         "agentic",
         "coding",
@@ -2494,9 +2809,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol",
       "dimension_order": [
         "agentic",
         "coding",
@@ -2800,9 +3116,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "max",
       "source_effort_label": "Max",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol",
       "dimension_order": [
         "agentic",
         "coding",
@@ -3106,9 +3423,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen",
       "dimension_order": [
         "agentic",
         "coding",
@@ -3412,9 +3730,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen",
       "dimension_order": [
         "agentic",
         "coding",
@@ -3718,9 +4037,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen",
       "dimension_order": [
         "agentic",
         "coding",
@@ -4024,9 +4344,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen",
       "dimension_order": [
         "agentic",
         "coding",
@@ -4330,9 +4651,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon",
       "dimension_order": [
         "agentic",
         "coding",
@@ -4636,9 +4958,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon",
       "dimension_order": [
         "agentic",
         "coding",
@@ -4942,9 +5265,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon",
       "dimension_order": [
         "agentic",
         "coding",
@@ -5248,9 +5572,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon",
       "dimension_order": [
         "agentic",
         "coding",

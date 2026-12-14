@@ -20,7 +20,6 @@ export const Config = z.object({
   bridgeTimeoutMs: z.natural().min(1000).max(120000).default(60000),
   // Accepted for old local configs; it no longer limits worker tools.
   delegationToolName: z.string().default('subagent'),
-  activeQuotaRefreshSeconds: z.natural().min(600).max(86400).default(600),
 })
 
 // DSH's bundled rank is 600; project and user skills have lower ranks and win.
@@ -139,11 +138,9 @@ export function apply(ctx, config = {}) {
     pythonExecutable: config.pythonExecutable || 'py',
     pythonArguments: config.pythonArguments || ['-3'],
     bridgeTimeoutMs: config.bridgeTimeoutMs || 60000,
-    activeQuotaRefreshSeconds: Math.max(600, config.activeQuotaRefreshSeconds || 600),
   }
   registerBundledSkill(ctx, settings.runtimeRoot)
   const lifecycle = new AbortController()
-  const quotaLifecycle = new AbortController()
   const states = new Map()
   const roots = new Set()
   const bindings = new Map()
@@ -156,13 +153,11 @@ export function apply(ctx, config = {}) {
   const delegationTools = new Set(['subagent', 'subagent_codex', 'subagent_antigravity', 'subagent_cursor', 'subagent_grok', 'subagent_opencode'])
   if (config.delegationToolName) delegationTools.add(config.delegationToolName)
   let queue = Promise.resolve()
-  let quotaTimer
-  let quotaPending
 
   const stateFor = session => {
     let state = states.get(session.id)
     if (!state) {
-      state = { session, records: new Map(), attempts: new Map(), running: false }
+      state = { session, records: new Map(), attempts: new Map() }
       states.set(session.id, state)
     }
     return state
@@ -222,47 +217,8 @@ export function apply(ctx, config = {}) {
   const flushState = state => {
     for (const record of state.records.values()) writeRecord(state, record)
   }
-  const activeRuns = () => new Set([...states.values()]
-    .filter(state => state.running).map(rootFor).filter(Boolean))
-  const scheduleQuota = () => {
-    if (quotaLifecycle.signal.aborted) return
-    if (!activeRuns().size) {
-      clearTimeout(quotaTimer)
-      quotaTimer = undefined
-      return
-    }
-    if (quotaTimer || quotaPending) return
-    quotaTimer = setTimeout(() => {
-      quotaTimer = undefined
-      refreshQuota()
-    }, settings.activeQuotaRefreshSeconds * 1000)
-    quotaTimer.unref?.()
-  }
-  const refreshQuota = () => {
-    if (quotaLifecycle.signal.aborted || quotaPending) return
-    const projects = new Map()
-    for (const runId of activeRuns()) {
-      const bound = bindings.get(runId)
-      if (bound) projects.set(JSON.stringify([bound.projectRoot, bound.hostConfig, bound.userConfigFile]), runId)
-    }
-    if (!projects.size) return
-    quotaPending = Promise.allSettled([...projects.values()].map(runId => bridge({
-      action: 'refresh_quota', run_id: runId,
-    }, quotaLifecycle.signal)))
-    void quotaPending.finally(() => {
-      quotaPending = undefined
-      scheduleQuota()
-    })
-  }
-
-  ctx.on('agent/status', ({ agent, status }) => {
-    stateFor(agent.session).running = status === 'running'
-    scheduleQuota()
-  })
-  ctx.on('agent/disposed', ({ agent }) => {
-    stateFor(agent.session).running = false
-    scheduleQuota()
-  })
+  // Keep parent sessions available for passive attribution of nested workers.
+  ctx.on('agent/status', ({ agent }) => { stateFor(agent.session) })
   // Passive observation only: no tools/pre-execute, guard or argument mutation.
   ctx.on('session/event', (session, event) => {
     if (!session.isOwnSeq(event.seq)) return
@@ -328,9 +284,6 @@ export function apply(ctx, config = {}) {
     } }).catch(() => {})
   })
   ctx.on('dispose', async () => {
-    clearTimeout(quotaTimer)
-    quotaLifecycle.abort()
-    if (quotaPending) await quotaPending.catch(() => {})
     await queue
     lifecycle.abort()
   })
@@ -343,13 +296,10 @@ export function apply(ctx, config = {}) {
       bindProject(exec.agent.session, runId)
       if (action === 'match') {
         roots.add(runId)
-        state.running = exec.agent.status === 'running'
         for (const known of states.values()) if (rootFor(known) === runId) flushState(known)
       }
       if (action === 'report') await queue
       const result = await bridge({ ...args, action, run_id: runId }, exec.signal)
-      if (action === 'match') refreshQuota()
-      scheduleQuota()
       const diagnostic = await diagnostics.get(runId)?.summary(args.detail === true)
       if (diagnostic && (action === 'report' || action === 'status' || diagnostic.unresolved_count || diagnostic.storage_error)) {
         result.recording_diagnostics = diagnostic
@@ -364,7 +314,7 @@ export function apply(ctx, config = {}) {
 
   ctx.tools.register(defineTool({
     name: 'generalrouter_match',
-    description: 'Choose model and preferred effort from task-profile.v3 and return scores and reasons. This is selection only: the main agent resolves its existing native, Codex or Antigravity tool and executes. No provider binding, dispatch arguments, ticket, allowlist check, quota gate or execution-state lock. With task_id select that task; otherwise return all tasks. detail adds candidate rankings.',
+    description: 'Recommend model and reasoning mode only. The main agent executes using host credentials. Persistent requires OpenAI Responses and cannot be sent as effort. task_id selects one task. detail adds rankings.',
     parameters: {
       profile_json: { type: 'string', description: 'Complete task-profile.v3 JSON. A new or revised plan can be supplied at any time.' },
       profile_id: { type: 'string', description: 'Optional saved profile ID instead of repeating profile_json.' },
@@ -390,15 +340,15 @@ export function apply(ctx, config = {}) {
       execution_status: { type: 'string', enum: ['unknown', 'running', 'completed', 'failed', 'cancelled', 'not_started'] },
       acceptance_status: { type: 'string', enum: ['unknown', 'passed', 'failed'] },
       summary: { type: 'string' }, evidence: { type: 'array', items: { type: 'string' } },
-      tool_name: { type: 'string' }, provider: { type: 'string' }, model: { type: 'string' }, effort: { type: 'string' },
+      tool_name: { type: 'string' }, provider: { type: 'string' }, model: { type: 'string' }, effort: { type: 'string' }, reasoning_mode: { type: 'string' },
       child_session_id: { type: 'string', description: 'Actual observed child ID, if available; never invent it.' },
     }, output: jsonOutput,
     execute: (args, exec) => invoke('record_result', args, exec),
   }))
   ctx.tools.register(defineTool({
     name: 'generalrouter_status',
-    description: 'Optional saved selection/result records and cached quota reference. Quota does not authorize or block execution.',
-    parameters: { refresh: { type: 'boolean', description: 'Request quota collection subject to the ten-minute cache.' }, detail: { type: 'boolean' } },
+    description: 'Optional saved selection and result records for the current run.',
+    parameters: { detail: { type: 'boolean' } },
     output: jsonOutput, execute: (args, exec) => invoke('status', args, exec),
   }))
   ctx.tools.register(defineTool({
@@ -409,6 +359,6 @@ export function apply(ctx, config = {}) {
   }))
   ctx.systemPrompt.section({
     name: 'generalrouter:selection', order: 90,
-    text: 'GeneralRouter selects models only. When routing is requested, use generalrouter-task-profile to estimate task weights and generalrouter_match for model/effort recommendations. Resolve the selected model through your existing tools, including native subagent, subagent_codex or subagent_antigravity as appropriate; Router does not bind it to ECPA. Set the corresponding effort if the chosen tool supports it, otherwise use default and disclose that fallback. You own execution and failures. For a repair, retain the model and start a new subagent with a concise memento; no Router rematch or repair-preparation call is needed. Recording/report tools are optional and never execution prerequisites. A selection is not evidence of actual execution or successful acceptance. Unknown plugin usage stays unknown.',
+    text: 'GeneralRouter selects models only. When routing is requested, use generalrouter-task-profile to estimate task weights and generalrouter_match for model/effort recommendations. Use selected_model.request_options with OpenAI API Platform or Vertex AI through host tools. For fixed modes use the supported effort or disclose default. Persistent requires OpenAI Responses with the supplied clock and deadline, no effort, truncation, Conversations or Responses multi-agent. Report incompatibility without downgrading. You own execution and failures. For a repair, retain the model and start a new subagent with a concise memento; no Router rematch or repair-preparation call is needed. Recording/report tools are optional and never execution prerequisites. A selection is not evidence of actual execution or successful acceptance. Unknown plugin usage stays unknown.',
   })
 }

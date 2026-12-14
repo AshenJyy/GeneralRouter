@@ -1,5 +1,9 @@
 # DSH compatibility
 
+GeneralRouter v0.1.18 uses `*` for `engines.dsh` and the optional `@deepseek-ai/dsh-tools` and `@deepseek-ai/dsh-llm` peers. The independent Schemastery dependency is unchanged. Hosts still need compatible interfaces for tool registration, skills and session events. Persistent also requires a compatible Responses API tool. No cross-version runtime tests were performed for this release.
+
+## Historical compatibility
+
 GeneralRouter v0.1.12 admits DSH Desktop `>=0.2.1-rc.2 <0.2.2-0`. This covers the 0.2.1 release family from rc.2 onward, including the stable 0.2.1 release. The latest inspected source is rc.5; the range is an admission policy, not evidence about future interfaces. This compatibility update is based on the official source contracts. It has not been installed or runtime-verified against rc.5.
 
 ## Pinned upstream sources
@@ -16,7 +20,7 @@ The intervening [reasoning-body migration](https://github.com/deepseek-ai/deepse
 
 ## Package compatibility
 
-Previous manifests enumerated individual RC versions, requiring a package update even when only the host version changed. DSH evaluates `engines.dsh` with `includePrerelease: true`. The manifest now uses `>=0.2.1-rc.2 <0.2.2-0`; `@deepseek-ai/dsh-tools` and `@deepseek-ai/dsh-llm` use the same peer range. The explicit lower prerelease comparator also allows same-tuple RC versions under ordinary npm range matching. The upper `-0` excludes even 0.2.2 prereleases, avoiding accidental admission across that boundary. These comparator and prerelease semantics are documented by [node-semver](https://github.com/npm/node-semver#prerelease-tags).
+Previous manifests enumerated individual RC versions, requiring a package update even when only the host version changed. DSH evaluates `engines.dsh` with `includePrerelease: true`. The v0.1.12 manifest used `>=0.2.1-rc.2 <0.2.2-0`; `@deepseek-ai/dsh-tools` and `@deepseek-ai/dsh-llm` use the same peer range. The explicit lower prerelease comparator also allows same-tuple RC versions under ordinary npm range matching. The upper `-0` excludes even 0.2.2 prereleases, avoiding accidental admission across that boundary. These comparator and prerelease semantics are documented by [node-semver](https://github.com/npm/node-semver#prerelease-tags).
 
 This admits later 0.2.1 RCs and stable 0.2.1 without editing the manifest for each RC. Actual interface changes can still require plugin work. Releases before rc.2 or from 0.2.2 onward remain outside this policy. See the [official compatibility rule](https://github.com/deepseek-ai/deepseek-harness/blob/b830ec950faba0a46dda564be3e2d854afed94f1/packages/boot/app-boot/src/plugin-compatibility.ts#L54).
 

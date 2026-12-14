@@ -2,13 +2,15 @@
 
 **Antigravity 应立刻开放反代，别再封号了。用的都是有上限的订阅额度，官方不应干涉用户选哪个 harness。**
 
-我在通过反代使用 Antigravity 时遇到过三次封号。目前只能改用按量计费的 Vertex AI API，成本偏高，GeneralRouter 的迭代因此放慢。
+我在通过反代使用 Antigravity 时遇到过三次封号。使用 Gemini 时，我改用按量计费的 Vertex AI API，成本偏高，GeneralRouter 的迭代因此放慢。
+
+**我认为订阅版 GPT-6.3 Astra 的性价比极高，尤其适合需要反复调试、持续迭代的开发工作。** 这是我对订阅价值的个人评价。项目中的 API 等效成本按 token 单价另算。
 
 # GeneralRouter
 
 [English](README.en.md) · 简体中文
 
-GeneralRouter 是 DeepSeek Harness（DSH）的任务级模型选择插件，当前版本 **v0.1.14 experimental**。主 agent 提供任务向量，Router 返回模型、首选 effort 和评分理由；主 agent 使用已有工具执行。
+GeneralRouter 是 DeepSeek Harness（DSH）的任务级模型选择插件，当前版本 **v0.1.18 experimental**。主 agent 提供任务向量，Router 返回模型、首选 effort 和评分理由；主 agent 使用已有工具执行。
 
 [观看 43 秒实录](docs/demos/generalrouter-demo.mp4) · [演示记录](docs/demos/2026-10-30.md) · [核心算法](docs/CORE-ALGORITHM.md) · [架构决策](docs/DESIGN-DECISIONS.md) · [历史对照案例](docs/experiments/translation-ab-v2/README.md)
 
@@ -20,7 +22,7 @@ flowchart LR
     C[AA 模型能力快照] --> R
     R --> M[模型、effort、选择理由]
     M --> P
-    P --> S[已有原生 / Codex / Antigravity 工具]
+    P --> S[宿主工具调用 OpenAI / Vertex AI]
     S --> P
 ```
 
@@ -34,7 +36,7 @@ flowchart LR
 
 - 模型分项成绩来自 **Artificial Analysis（AA）**，类别与综合比例参考其资料；不是本项目自行跑榜的结果。
 - 从九维转为四维由项目作者提出，是核心架构调整。四维是 agentic、coding、knowledge/document、scientific reasoning；这不是 PCA 投影，也没有九维/四维效果对照。
-- 默认候选池只保留 GPT-6.2 Astra、GPT-6.2 Sol、Gemini 4 Hydrogen 和 Gemini 4 Neon：GPT 各 5 档、Gemini 各 4 档，共 18 组。能力向量来自 AA v5.0.2 分项，匹配公式不变；18 组有评分不等于均已在 DSH 实机验证。模型向量见 [数据文件](data/model-vectors.v0.1.json)，来源见 [AA 分项快照](data/aa-components.v0.1.json) 与 [第三方署名](THIRD_PARTY_NOTICES.md)。
+- 默认候选池只保留 GPT-6.3 Astra、GPT-6.2 Sol、Gemini 4 Hydrogen 和 Gemini 4 Neon：Astra 5 档加 Persistent、Sol 5 档、Gemini 各 4 档，共 19 组。能力向量来自 AA v5.0.2 分项，匹配公式不变；19 组有评分不等于均已在 DSH 实机验证。模型向量见 [数据文件](data/model-vectors.v0.1.json)，来源见 [AA 分项快照](data/aa-components.v0.1.json) 与 [第三方署名](THIRD_PARTY_NOTICES.md)。
 - 普通任务权重由主 agent 依据四维定义及 12 个人工语义锚点估计；非负、总和为 1。任务权重表达能力侧重，不代表难度或成功率。
 - 匹配保留 0.4 综合先验，按加权点积及缺项覆盖规则排名；成本、时间和难度尚未加入评分。
 
@@ -44,9 +46,13 @@ flowchart LR
 
 主 agent 调用 `generalrouter_match(profile_json, original_request, task_id?, detail?)`。单任务返回 `selected_model`、`selection` 和 `worker_request`；多任务返回 `tasks`。`detail: true` 提供候选排名。保存成功时可用 `profile_id` 复用，也可直接提交新计划。
 
-主 agent 自己解析调用工具和实际型号；相应 effort 受支持时使用，否则使用 default 并披露。GeneralRouter 不绑定 ECPA、不检查调用入口或允许列表、不签发执行票据，也不替代 DSH 的权限机制。选中某模型不等于已经调用成功。
+GPT 走 OpenAI API Platform 的 Responses API，Gemini 走 Vertex AI 的 generateContent。API Key 只在宿主调用工具中配置。Router 不读取密钥或查询订阅额度，旧 quota 和 quota_file 字段会被忽略。用量归属默认使用 `openai` 和 `vertex`，宿主名称不同可在 `host.local.json` 的 `routes` 中覆盖 provider。
 
-`generalrouter_record_result`、`generalrouter_status`、`generalrouter_report` 是可选记录工具。`selection_id` 是记录关联，不是票据。自动用量只覆盖收到的 DSH 会话事件；插件子 agent 不暴露的 token 数据保持 unknown，报告为观测小计而非保证完整的全流程账单。ECPA 额度保留十分钟活动缓存，作为参考展示，不过滤当前排名。
+主 agent 读取 `selected_model.api_model` 和 `request_options`，另行提供任务输入和凭据。固定档使用 OpenAI 的 `reasoning.effort` 或 Vertex AI 的 `generationConfig.thinkingConfig.thinkingLevel`。Astra 的 [Persistent 模式](https://developers.openai.com/api/docs/guides/persistent-reasoning) 单独参与评分，最长 24 小时，可能增加用量。该模式要求单独的 Responses 请求，设置 `reasoning.experimental.persistent.deadline="24h"`，工具列表包含 `{"type":"clock"}`，省略 effort 和 truncation。续接时保留上下文、原截止时间、推理设置和 clock。不兼容 Conversations 或 Responses 内置多代理。工具不支持时报告原因，不自动降档。
+
+选中某模型不等于已经调用成功。
+
+`generalrouter_record_result`、`generalrouter_status`、`generalrouter_report` 是可选记录工具。`selection_id` 是记录关联，不是票据。自动用量只覆盖收到的 DSH 会话事件；插件子 agent 不暴露的 token 数据保持 unknown，报告为观测小计而非保证完整的全流程账单。
 
 ## 已有证据
 
@@ -60,8 +66,8 @@ v0.1.7 做过一次浏览器翻译扩展的配对开发案例。B 组减少约 5
 
 ## 安装
 
-使用 DSH App 的 **Add plugin** 添加 `dsh-generalrouter-0.1.14.tgz` 的本机绝对路径。需要 Python 3，Windows 默认 `py -3`。源码目录内运行 `py -3 scripts/package_dsh_plugin.py` 可生成安装包；不会自动安装或运行模型。
+使用 DSH App 的 **Add plugin** 添加 `dsh-generalrouter-0.1.18.tgz` 的本机绝对路径。需要 Python 3，Windows 默认 `py -3`。源码目录内运行 `py -3 scripts/package_dsh_plugin.py` 可生成安装包；不会自动安装或运行模型。
 
-DSH 版本范围为 `>=0.2.1-rc.2 <0.2.2-0`，当前源码对照到 rc.5。范围许可不保证未来接口已经验证。[安装说明](dsh-generalrouter/README.zh-CN.md) · [兼容记录](docs/DSH-COMPATIBILITY.md) · [同模型修复交接](docs/REPAIR-HANDOFF.md)
+插件不限制 DSH 版本。能否加载和运行仍取决于宿主提供的接口。[安装说明](dsh-generalrouter/README.zh-CN.md) · [兼容记录](docs/DSH-COMPATIBILITY.md) · [同模型修复交接](docs/REPAIR-HANDOFF.md)
 
 模型调用使用现有 DSH/插件配置。工作区与共享配置自动定位，记录留在实际工作区；更新后新建会话，避免旧系统提示继续要求票据或原生派发。

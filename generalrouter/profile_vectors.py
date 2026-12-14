@@ -260,7 +260,7 @@ def _profile(candidate: dict, row: dict | None, groups: dict) -> dict:
             },
             "identity": identity,
             "recorded_effort": deepcopy(record.get("effort")),
-            "effort_policy": "mapped_if_supported_else_default",
+            "effort_policy": candidate.get("effort_policy", "mapped_if_supported_else_default"),
             "effort_mapping_status": "not_resolved_by_profile_builder",
             "source": deepcopy(row.get("source", {})) if row is not None else {},
             "source_status": source_status,
@@ -356,7 +356,7 @@ def build_profiles(candidates: dict, snapshot: dict) -> dict:
             "official_independent_coding_agentic_indices": False,
             "task_weight_calibration": False,
             "intelligence_index_used_as_component": False,
-            "runtime_effort_mapping": "not performed; mapped_if_supported_else_default",
+            "runtime_effort_mapping": "not performed; see individual profile policies",
         },
         "profiles": profiles,
     }

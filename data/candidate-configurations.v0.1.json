@@ -2,87 +2,103 @@
   "schema_version": "generalrouter-candidate-configurations.v1",
   "source_model_file": "aa-components.v0.1.json",
   "source_model_file_note": "Exact public Artificial Analysis model and effort records; provider IDs are mapped separately.",
-  "selection_date": "2026-11-27",
+  "selection_date": "2026-12-13",
   "profile_scope": "All selected model-effort configurations have separate capability profiles.",
   "default_pool_policy": {
-    "enabled_configuration_count": 18,
+    "enabled_configuration_count": 19,
     "profile_only_families": [],
     "reason": "Only the four requested model families, with separately measured effort configurations."
   },
   "execution_owner": "main_agent",
   "usage_preference": {
-    "preferred_configuration": "gpt-6-2-astra:max",
+    "preferred_configuration": "gpt-6-3-astra:max",
     "preference_is_mandatory": false,
     "force_distribution_across_models": false,
     "profile_presence_does_not_require_invocation": true
   },
   "resource_context": {
-    "source": "user_declared_access_channels",
-    "chatgpt_subscription": "Existing subscription channel with a finite observed usage allowance; account tier is not specified in public project metadata.",
-    "google_cloud_api": "Token-billed API channel; report usage at a stated rate schedule separately from cash paid.",
-    "gemini_subscription": "Existing subscription channel; account purchasing details are not specified in public project metadata.",
-    "public_api_rates_are_not_subscription_costs": true
+    "openai_api_platform": "OpenAI Responses API",
+    "vertex_ai": "Vertex AI generateContent",
+    "billing": "Prices are estimates from the snapshot. Actual billing depends on provider terms."
   },
   "configurations": [
     {
-      "configuration_id": "gpt-6-2-astra:low",
-      "aa_id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
-      "aa_name": "GPT-6.2 Astra (Low)",
-      "aa_slug": "gpt-6-2-astra-low",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:low",
+      "aa_id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+      "aa_name": "GPT-6.3 Astra (Low)",
+      "aa_slug": "gpt-6-3-astra-low",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra"
     },
     {
-      "configuration_id": "gpt-6-2-astra:medium",
-      "aa_id": "8cec011f-c959-4726-8668-2ee2409a6bca",
-      "aa_name": "GPT-6.2 Astra (Medium)",
-      "aa_slug": "gpt-6-2-astra-medium",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:medium",
+      "aa_id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+      "aa_name": "GPT-6.3 Astra (Medium)",
+      "aa_slug": "gpt-6-3-astra-medium",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra"
     },
     {
-      "configuration_id": "gpt-6-2-astra:high",
-      "aa_id": "fe959a7a-944c-4ba8-8e41-349712599b39",
-      "aa_name": "GPT-6.2 Astra (High)",
-      "aa_slug": "gpt-6-2-astra-high",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:high",
+      "aa_id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+      "aa_name": "GPT-6.3 Astra (High)",
+      "aa_slug": "gpt-6-3-astra-high",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra"
     },
     {
-      "configuration_id": "gpt-6-2-astra:xhigh",
-      "aa_id": "592572d5-f789-4106-abbc-fadf2206d10b",
-      "aa_name": "GPT-6.2 Astra (Xhigh)",
-      "aa_slug": "gpt-6-2-astra-xhigh",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:xhigh",
+      "aa_id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+      "aa_name": "GPT-6.3 Astra (Xhigh)",
+      "aa_slug": "gpt-6-3-astra-xhigh",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra"
     },
     {
-      "configuration_id": "gpt-6-2-astra:max",
-      "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
-      "aa_name": "GPT-6.2 Astra (Max)",
-      "aa_slug": "gpt-6-2-astra",
-      "model_family": "gpt-6-2-astra",
+      "configuration_id": "gpt-6-3-astra:max",
+      "aa_id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+      "aa_name": "GPT-6.3 Astra (Max)",
+      "aa_slug": "gpt-6-3-astra",
+      "model_family": "gpt-6-3-astra",
       "reference_effort": "max",
       "source_effort_label": "Max",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.3-astra"
+    },
+    {
+      "configuration_id": "gpt-6-3-astra:persistent",
+      "aa_id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+      "aa_name": "GPT-6.3 Astra (Persistent)",
+      "aa_slug": "gpt-6-3-astra-persistent",
+      "model_family": "gpt-6-3-astra",
+      "reference_effort": "persistent",
+      "source_effort_label": "Persistent",
+      "access_channel": "openai_api_platform",
+      "routing_enabled": true,
+      "effort_policy": "persistent_required",
+      "api_model": "gpt-6.3-astra"
     },
     {
       "configuration_id": "gpt-6-2-sol:low",
@@ -92,9 +108,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol"
     },
     {
       "configuration_id": "gpt-6-2-sol:medium",
@@ -104,9 +121,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol"
     },
     {
       "configuration_id": "gpt-6-2-sol:high",
@@ -116,9 +134,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol"
     },
     {
       "configuration_id": "gpt-6-2-sol:xhigh",
@@ -128,9 +147,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol"
     },
     {
       "configuration_id": "gpt-6-2-sol:max",
@@ -140,9 +160,10 @@
       "model_family": "gpt-6-2-sol",
       "reference_effort": "max",
       "source_effort_label": "Max",
-      "access_channel": "chatgpt_subscription",
+      "access_channel": "openai_api_platform",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gpt-6.2-sol"
     },
     {
       "configuration_id": "gemini-4-hydrogen:low",
@@ -152,9 +173,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen"
     },
     {
       "configuration_id": "gemini-4-hydrogen:medium",
@@ -164,9 +186,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen"
     },
     {
       "configuration_id": "gemini-4-hydrogen:high",
@@ -176,9 +199,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen"
     },
     {
       "configuration_id": "gemini-4-hydrogen:xhigh",
@@ -188,9 +212,10 @@
       "model_family": "gemini-4-hydrogen",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-hydrogen"
     },
     {
       "configuration_id": "gemini-4-neon:low",
@@ -200,9 +225,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "low",
       "source_effort_label": "Low",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon"
     },
     {
       "configuration_id": "gemini-4-neon:medium",
@@ -212,9 +238,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon"
     },
     {
       "configuration_id": "gemini-4-neon:high",
@@ -224,9 +251,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "high",
       "source_effort_label": "High",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon"
     },
     {
       "configuration_id": "gemini-4-neon:xhigh",
@@ -236,9 +264,10 @@
       "model_family": "gemini-4-neon",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
-      "access_channel": "google_cloud_api",
+      "access_channel": "vertex_ai",
       "routing_enabled": true,
-      "effort_policy": "mapped_if_supported_else_default"
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-4-neon"
     }
   ]
 }
