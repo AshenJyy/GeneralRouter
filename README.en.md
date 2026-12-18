@@ -2,7 +2,7 @@
 
 **Antigravity should officially support reverse-proxy access now and stop banning accounts over it. Subscription quotas are already capped, so users should be free to choose their own harness.**
 
-My account was suspended three times while I was using Antigravity through a reverse proxy. For Gemini, I switched to the metered Vertex AI API. The higher cost has slowed down GeneralRouter development.
+After three account suspensions while using Antigravity through a reverse proxy, I switched to metered Vertex AI. **The Gemini API does have a free tier.** [Google lists free input and output for Helium](https://ai.google.dev/gemini-api/docs/pricing#gemini-helium). I couldn’t call Hydrogen on the free tier, so I replaced it with Helium. GeneralRouter still defaults to Vertex AI, where separate pricing applies.
 
 **I think GPT-6.3 Astra offers exceptional value on a subscription, especially for development work that takes many rounds of debugging and refinement.** That’s my personal assessment. The project calculates API-equivalent costs separately using per-token rates.
 
@@ -12,7 +12,7 @@ My account was suspended three times while I was using Antigravity through a rev
 
 GeneralRouter is a task-level model selection plugin for **DeepSeek Harness (DSH)**. The main agent describes a subtask's capability requirements; GeneralRouter returns a model, a preferred reasoning effort and an explanation of the ranking. The main agent executes the recommendation through its existing tools.
 
-**Current version: v0.1.18 experimental.**
+**Current version: v0.1.19 experimental.**
 
 [Watch the 43-second demo](docs/demos/generalrouter-demo.mp4) · [Demo record](docs/demos/2026-10-30.md) · [Core algorithm](docs/CORE-ALGORITHM.md) · [Design decisions](docs/DESIGN-DECISIONS.md) · [Historical comparison](docs/experiments/translation-ab-v2/README.md)
 
@@ -61,13 +61,13 @@ Incomplete vectors use an explicit coverage adjustment; the [algorithm document]
 
 The author proposed replacing the initial nine-dimensional representation with four groups, changing the capability representation, task contract and matching interface. This was an architectural redesign, not PCA. Four historical Briefcase fits remain limited reference material; they do not establish general task calibration.
 
-The saved candidate pool contains **19 configurations across these four model families**:
+The saved candidate pool contains **20 configurations across these four model families**:
 
 | Model family | Reasoning options |
 | --- | --- |
 | GPT-6.3 Astra | low, medium, high, xhigh, max, Persistent |
 | GPT-6.2 Sol | low, medium, high, xhigh, max |
-| Gemini 4 Hydrogen | low, medium, high, xhigh |
+| Gemini Helium | minimal, low, medium, high, xhigh |
 | Gemini 4 Neon | low, medium, high, xhigh |
 
 Each configuration has its own [recorded vector](data/model-vectors.v0.1.json); scores are not copied or interpolated between efforts. The snapshot uses AA v5.0.2 component measurements in GeneralRouter’s four groups. The matching formula is unchanged. Scored configurations do not imply verified execution routes.
@@ -75,7 +75,7 @@ Each configuration has its own [recorded vector](data/model-vectors.v0.1.json); 
 ## Install and use
 
 1. Have DSH and Python 3 installed. The Windows default Python command is `py -3`.
-2. Obtain the `dsh-generalrouter-0.1.18.tgz` package. To generate it from this repository, run `py -3 scripts/package_dsh_plugin.py` from the repository root.
+2. Obtain the [dsh-generalrouter-0.1.19.tgz](https://github.com/AshenJyy/GeneralRouter/releases/download/v0.1.19/dsh-generalrouter-0.1.19.tgz) package. To generate it from this repository, run `py -3 scripts/package_dsh_plugin.py` from the repository root.
 3. In the **DSH App**, use **Add plugin**, select the package by its full local path, and enable it.
 4. Start a new session after an update so that the old routing instructions are not retained.
 

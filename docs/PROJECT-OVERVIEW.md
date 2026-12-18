@@ -1,12 +1,12 @@
 # GeneralRouter
 
-**Task-level model selection for DeepSeek Harness · v0.1.18 experimental**
+**Task-level model selection for DeepSeek Harness · v0.1.19 experimental**
 
 GeneralRouter turns a planner's four-dimensional task weights into a model/effort recommendation with an inspectable ranking. The main agent resolves and invokes its existing native, Codex or Antigravity tool. The Router has no execution guard, ticket, provider lock or repair-preparation workflow.
 
 The author proposed the move from nine dimensions to four: agentic, coding, knowledge/document and scientific reasoning. Artificial Analysis supplies the model evaluation data and the category-weight reference; GeneralRouter implements the data transformation, task-profile process and matching rule. Ordinary task weights are planner estimates using authored semantic anchors, not AA measurements or success probabilities. [Algorithm](CORE-ALGORITHM.md).
 
-The current scorer mixes task weights with a 0.4 composite prior and ranks capability vectors by weighted dot product with explicit missing-data handling. Its 19 profiles cover GPT-6.3 Astra, GPT-6.2 Sol, Gemini 4 Hydrogen and Gemini 4 Neon. They are model/effort reference profiles, not proof of callable routes. Cost and latency are recorded when observable but not optimized by the scorer. The host provides OpenAI API Platform and Vertex AI access. Astra Persistent uses Responses with clock and no effort.
+The current scorer mixes task weights with a 0.4 composite prior and ranks capability vectors by weighted dot product with explicit missing-data handling. Its 20 profiles cover GPT-6.3 Astra, GPT-6.2 Sol, Gemini Helium and Gemini 4 Neon. They are model/effort reference profiles, not proof of callable routes. Cost and latency are recorded when observable but not optimized by the scorer. The host provides OpenAI API Platform and Vertex AI access. Astra Persistent uses Responses with clock and no effort.
 
 The goal is to preserve delivery quality while reducing completion time and pressure on constrained model usage. The saved v0.1.7 translation-extension case did not achieve that goal: B used fewer GPT-route tokens but more total reported tokens, took longer and left navigation untranslated. Eleven candidates were excluded by the then-active native allowlist filter. [Case study](experiments/translation-ab-v2/README.md).
 

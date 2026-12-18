@@ -1,6 +1,6 @@
 # DSH compatibility
 
-GeneralRouter v0.1.18 uses `*` for `engines.dsh` and the optional `@deepseek-ai/dsh-tools` and `@deepseek-ai/dsh-llm` peers. The independent Schemastery dependency is unchanged. Hosts still need compatible interfaces for tool registration, skills and session events. Persistent also requires a compatible Responses API tool. No cross-version runtime tests were performed for this release.
+GeneralRouter v0.1.19 uses `*` for `engines.dsh` and the optional `@deepseek-ai/dsh-tools` and `@deepseek-ai/dsh-llm` peers. The independent Schemastery dependency is unchanged. Hosts still need compatible interfaces for tool registration, skills and session events. Persistent also requires a compatible Responses API tool. No cross-version runtime tests were performed for this release.
 
 ## Historical compatibility
 

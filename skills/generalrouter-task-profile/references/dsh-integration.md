@@ -1,4 +1,4 @@
-# DSH integration — v0.1.18
+# DSH integration — v0.1.19
 
 GeneralRouter is a selector. DSH and its main agent own execution.
 

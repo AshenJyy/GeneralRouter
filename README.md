@@ -2,7 +2,7 @@
 
 **Antigravity 应立刻开放反代，别再封号了。用的都是有上限的订阅额度，官方不应干涉用户选哪个 harness。**
 
-我在通过反代使用 Antigravity 时遇到过三次封号。使用 Gemini 时，我改用按量计费的 Vertex AI API，成本偏高，GeneralRouter 的迭代因此放慢。
+我在通过反代使用 Antigravity 时遇到过三次封号，后来改用按量计费的 Vertex AI。**Gemini API 确实有免费层**。[Google 定价页](https://ai.google.dev/gemini-api/docs/pricing#gemini-helium)列明 Helium 的输入和输出都可免费使用。我之前在免费层调不了 Hydrogen，所以这次把它换成了 Helium。项目默认仍走 Vertex AI，费用以实际调用渠道为准。
 
 **我认为订阅版 GPT-6.3 Astra 的性价比极高，尤其适合需要反复调试、持续迭代的开发工作。** 这是我对订阅价值的个人评价。项目中的 API 等效成本按 token 单价另算。
 
@@ -10,7 +10,7 @@
 
 [English](README.en.md) · 简体中文
 
-GeneralRouter 是 DeepSeek Harness（DSH）的任务级模型选择插件，当前版本 **v0.1.18 experimental**。主 agent 提供任务向量，Router 返回模型、首选 effort 和评分理由；主 agent 使用已有工具执行。
+GeneralRouter 是 DeepSeek Harness（DSH）的任务级模型选择插件，当前版本 **v0.1.19 experimental**。主 agent 提供任务向量，Router 返回模型、首选 effort 和评分理由；主 agent 使用已有工具执行。
 
 [观看 43 秒实录](docs/demos/generalrouter-demo.mp4) · [演示记录](docs/demos/2026-10-30.md) · [核心算法](docs/CORE-ALGORITHM.md) · [架构决策](docs/DESIGN-DECISIONS.md) · [历史对照案例](docs/experiments/translation-ab-v2/README.md)
 
@@ -36,7 +36,7 @@ flowchart LR
 
 - 模型分项成绩来自 **Artificial Analysis（AA）**，类别与综合比例参考其资料；不是本项目自行跑榜的结果。
 - 从九维转为四维由项目作者提出，是核心架构调整。四维是 agentic、coding、knowledge/document、scientific reasoning；这不是 PCA 投影，也没有九维/四维效果对照。
-- 默认候选池只保留 GPT-6.3 Astra、GPT-6.2 Sol、Gemini 4 Hydrogen 和 Gemini 4 Neon：Astra 5 档加 Persistent、Sol 5 档、Gemini 各 4 档，共 19 组。能力向量来自 AA v5.0.2 分项，匹配公式不变；19 组有评分不等于均已在 DSH 实机验证。模型向量见 [数据文件](data/model-vectors.v0.1.json)，来源见 [AA 分项快照](data/aa-components.v0.1.json) 与 [第三方署名](THIRD_PARTY_NOTICES.md)。
+- 默认候选池只保留 GPT-6.3 Astra、GPT-6.2 Sol、Gemini Helium 和 Gemini 4 Neon：Astra 5 档加 Persistent、Sol 5 档、Helium 5 档（minimal、low、medium、high、xhigh）、Neon 4 档，共 20 组。能力向量来自 AA v5.0.2 分项，匹配公式不变；20 组有评分不等于均已在 DSH 实机验证。模型向量见 [数据文件](data/model-vectors.v0.1.json)，来源见 [AA 分项快照](data/aa-components.v0.1.json) 与 [第三方署名](THIRD_PARTY_NOTICES.md)。
 - 普通任务权重由主 agent 依据四维定义及 12 个人工语义锚点估计；非负、总和为 1。任务权重表达能力侧重，不代表难度或成功率。
 - 匹配保留 0.4 综合先验，按加权点积及缺项覆盖规则排名；成本、时间和难度尚未加入评分。
 
@@ -66,7 +66,7 @@ v0.1.7 做过一次浏览器翻译扩展的配对开发案例。B 组减少约 5
 
 ## 安装
 
-使用 DSH App 的 **Add plugin** 添加 `dsh-generalrouter-0.1.18.tgz` 的本机绝对路径。需要 Python 3，Windows 默认 `py -3`。源码目录内运行 `py -3 scripts/package_dsh_plugin.py` 可生成安装包；不会自动安装或运行模型。
+使用 DSH App 的 **Add plugin** 添加 [dsh-generalrouter-0.1.19.tgz](https://github.com/AshenJyy/GeneralRouter/releases/download/v0.1.19/dsh-generalrouter-0.1.19.tgz) 的本机绝对路径。需要 Python 3，Windows 默认 `py -3`。源码目录内运行 `py -3 scripts/package_dsh_plugin.py` 可生成安装包；不会自动安装或运行模型。
 
 插件不限制 DSH 版本。能否加载和运行仍取决于宿主提供的接口。[安装说明](dsh-generalrouter/README.zh-CN.md) · [兼容记录](docs/DSH-COMPATIBILITY.md) · [同模型修复交接](docs/REPAIR-HANDOFF.md)
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "generalrouter-model-call-mappings.v1",
-  "recorded_on": "2026-12-13",
+  "recorded_on": "2026-12-18",
   "effort_policy": "Fixed effort when supported. Persistent is a separate mode without effort or fallback.",
   "routes": {
     "gpt-6-3-astra:low": {
@@ -38,6 +38,13 @@
       "reasoning_effort": "max",
       "pricing_id": "gpt-6-3-astra:max"
     },
+    "gpt-6-3-astra:persistent": {
+      "enabled": true,
+      "model": "gpt-6.3-astra",
+      "reasoning_mode": "persistent",
+      "pricing_id": "gpt-6-3-astra:persistent",
+      "provider": "openai"
+    },
     "gpt-6-2-sol:low": {
       "enabled": true,
       "provider": "openai",
@@ -73,33 +80,40 @@
       "reasoning_effort": "max",
       "pricing_id": "gpt-6-2-sol:max"
     },
-    "gemini-4-hydrogen:low": {
+    "gemini-helium:minimal": {
       "enabled": true,
       "provider": "vertex",
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
+      "reasoning_effort": "minimal",
+      "pricing_id": "gemini-helium:minimal"
+    },
+    "gemini-helium:low": {
+      "enabled": true,
+      "provider": "vertex",
+      "model": "gemini-helium",
       "reasoning_effort": "low",
-      "pricing_id": "gemini-4-hydrogen:low"
+      "pricing_id": "gemini-helium:low"
     },
-    "gemini-4-hydrogen:medium": {
+    "gemini-helium:medium": {
       "enabled": true,
       "provider": "vertex",
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "reasoning_effort": "medium",
-      "pricing_id": "gemini-4-hydrogen:medium"
+      "pricing_id": "gemini-helium:medium"
     },
-    "gemini-4-hydrogen:high": {
+    "gemini-helium:high": {
       "enabled": true,
       "provider": "vertex",
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "reasoning_effort": "high",
-      "pricing_id": "gemini-4-hydrogen:high"
+      "pricing_id": "gemini-helium:high"
     },
-    "gemini-4-hydrogen:xhigh": {
+    "gemini-helium:xhigh": {
       "enabled": true,
       "provider": "vertex",
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "reasoning_effort": "xhigh",
-      "pricing_id": "gemini-4-hydrogen:xhigh"
+      "pricing_id": "gemini-helium:xhigh"
     },
     "gemini-4-neon:low": {
       "enabled": true,
@@ -128,13 +142,6 @@
       "model": "gemini-4-neon",
       "reasoning_effort": "xhigh",
       "pricing_id": "gemini-4-neon:xhigh"
-    },
-    "gpt-6-3-astra:persistent": {
-      "enabled": true,
-      "model": "gpt-6.3-astra",
-      "reasoning_mode": "persistent",
-      "pricing_id": "gpt-6-3-astra:persistent",
-      "provider": "openai"
     }
   },
   "sources": [

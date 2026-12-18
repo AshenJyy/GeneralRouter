@@ -1,6 +1,6 @@
 {
   "name": "dsh-generalrouter",
-  "version": "0.1.18",
+  "version": "0.1.19",
   "description": "Model recommendations and passive usage observation for DeepSeek Harness Desktop",
   "type": "module",
   "main": "index.mjs",

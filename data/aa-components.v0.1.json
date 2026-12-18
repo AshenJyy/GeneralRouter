@@ -1,6 +1,6 @@
 {
   "schema_version": "aa-component-snapshot.v1",
-  "scope": "19 selected configurations; no imputation",
+  "scope": "20 selected configurations; no imputation",
   "configuration_binding": "Exact UUID binding to supplied configuration, including effort. A different effort is a different record.",
   "models": [
     {
@@ -631,16 +631,73 @@
       "status": "retrieved"
     },
     {
-      "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
-      "aa_name": "Gemini 4 Hydrogen (Low)",
-      "aa_slug": "gemini-4-hydrogen-low",
+      "aa_id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+      "aa_name": "Gemini Helium (Minimal)",
+      "aa_slug": "gemini-helium-minimal",
       "raw": {
-        "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
-        "slug": "gemini-4-hydrogen-low",
-        "name": "Gemini 4 Hydrogen (Low)",
+        "id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+        "slug": "gemini-helium-minimal",
+        "name": "Gemini Helium (Minimal)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
+          "deprecatedTo": null,
+          "defaultEffort": {
+            "slug": "high",
+            "label": "high"
+          }
+        },
+        "effort": {
+          "slug": "minimal",
+          "label": "minimal",
+          "level": 10
+        },
+        "creator": {
+          "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+          "slug": "google",
+          "name": "Google",
+          "logo": "/img/logos/google.svg",
+          "color": "#34A853",
+          "country": "us"
+        },
+        "intelligenceIndex": 20.878648602724,
+        "briefcaseBreakdown": {
+          "overall": {
+            "elo": 1132.87
+          }
+        },
+        "automationBenchPartialScore": 0.5755477441456115,
+        "terminalBench41": 0.0707070707070707,
+        "frontierCode20": 0.0605651515151515,
+        "omniscienceAccuracy": 0.48733333333333334,
+        "omniscienceHallucinationRate": 0.5916775032509753,
+        "gdpPdfAllPass": 0.326,
+        "hleDiamond": 0.271,
+        "critptAgenticHard": 0.475,
+        "terminalBenchScience": 0.019047619047619,
+        "price1mInputTokens": 1.5,
+        "cacheHitPrice": 0.075,
+        "price1mOutputTokens": 7.5
+      },
+      "source": {
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
+        "source_kind": "public_page"
+      },
+      "status": "retrieved"
+    },
+    {
+      "aa_id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+      "aa_name": "Gemini Helium (Low)",
+      "aa_slug": "gemini-helium-low",
+      "raw": {
+        "id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+        "slug": "gemini-helium-low",
+        "name": "Gemini Helium (Low)",
+        "release": {
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -660,44 +717,44 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 26.8936694361562,
+        "intelligenceIndex": 25.1091515509855,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 947.53
+            "elo": 1197.4
           }
         },
-        "automationBenchPartialScore": 0.6051428460649884,
-        "terminalBench41": 0.0656565656565657,
-        "frontierCode20": 0.0928621212121212,
-        "omniscienceAccuracy": 0.4623333333333333,
-        "omniscienceHallucinationRate": 0.1884686918784873,
-        "gdpPdfAllPass": 0.282,
-        "hleDiamond": 0.322,
-        "critptAgenticHard": 0.48,
+        "automationBenchPartialScore": 0.6068779442097871,
+        "terminalBench41": 0.095959595959596,
+        "frontierCode20": 0.0956030303030303,
+        "omniscienceAccuracy": 0.5123333333333333,
+        "omniscienceHallucinationRate": 0.2966507177033493,
+        "gdpPdfAllPass": 0.38,
+        "hleDiamond": 0.337,
+        "critptAgenticHard": 0.56,
         "terminalBenchScience": 0.0238095238095238,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
       },
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "status": "retrieved"
     },
     {
-      "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
-      "aa_name": "Gemini 4 Hydrogen (Medium)",
-      "aa_slug": "gemini-4-hydrogen-medium",
+      "aa_id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+      "aa_name": "Gemini Helium (Medium)",
+      "aa_slug": "gemini-helium-medium",
       "raw": {
-        "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
-        "slug": "gemini-4-hydrogen-medium",
-        "name": "Gemini 4 Hydrogen (Medium)",
+        "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+        "slug": "gemini-helium-medium",
+        "name": "Gemini Helium (Medium)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -717,44 +774,44 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 41.1319465982478,
+        "intelligenceIndex": 39.9245351842949,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1295.86
+            "elo": 1518.12
           }
         },
-        "automationBenchPartialScore": 0.720081177397556,
-        "terminalBench41": 0.282828282828283,
-        "frontierCode20": 0.315239393939394,
-        "omniscienceAccuracy": 0.48333333333333334,
-        "omniscienceHallucinationRate": 0.12451612903225806,
-        "gdpPdfAllPass": 0.328,
-        "hleDiamond": 0.477,
-        "critptAgenticHard": 0.61,
-        "terminalBenchScience": 0.152380952380952,
+        "automationBenchPartialScore": 0.698339552215914,
+        "terminalBench41": 0.393939393939394,
+        "frontierCode20": 0.237686616161616,
+        "omniscienceAccuracy": 0.5286666666666666,
+        "omniscienceHallucinationRate": 0.19872701555869873,
+        "gdpPdfAllPass": 0.42,
+        "hleDiamond": 0.45,
+        "critptAgenticHard": 0.625,
+        "terminalBenchScience": 0.314285714285714,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
       },
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "status": "retrieved"
     },
     {
-      "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
-      "aa_name": "Gemini 4 Hydrogen (High)",
-      "aa_slug": "gemini-4-hydrogen-high",
+      "aa_id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+      "aa_name": "Gemini Helium (High)",
+      "aa_slug": "gemini-helium-high",
       "raw": {
-        "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
-        "slug": "gemini-4-hydrogen-high",
-        "name": "Gemini 4 Hydrogen (High)",
+        "id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+        "slug": "gemini-helium-high",
+        "name": "Gemini Helium (High)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -774,44 +831,44 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 50.9891028971506,
+        "intelligenceIndex": 49.8110294411515,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1494.94
+            "elo": 1652.5
           }
         },
-        "automationBenchPartialScore": 0.7443589447089903,
-        "terminalBench41": 0.560606060606061,
-        "frontierCode20": 0.363275252525253,
-        "omniscienceAccuracy": 0.4816666666666667,
-        "omniscienceHallucinationRate": 0.08681672025723473,
-        "gdpPdfAllPass": 0.3,
-        "hleDiamond": 0.549,
-        "critptAgenticHard": 0.615,
-        "terminalBenchScience": 0.414285714285714,
+        "automationBenchPartialScore": 0.8052405749923913,
+        "terminalBench41": 0.580808080808081,
+        "frontierCode20": 0.370557575757576,
+        "omniscienceAccuracy": 0.5383333333333333,
+        "omniscienceHallucinationRate": 0.15812274368231047,
+        "gdpPdfAllPass": 0.364,
+        "hleDiamond": 0.571,
+        "critptAgenticHard": 0.635,
+        "terminalBenchScience": 0.5,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
       },
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "status": "retrieved"
     },
     {
-      "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-      "aa_name": "Gemini 4 Hydrogen (Xhigh)",
-      "aa_slug": "gemini-4-hydrogen",
+      "aa_id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+      "aa_name": "Gemini Helium (Xhigh)",
+      "aa_slug": "gemini-helium",
       "raw": {
-        "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen (Xhigh)",
+        "id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+        "slug": "gemini-helium",
+        "name": "Gemini Helium (Xhigh)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -831,29 +888,29 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 54.0707438832693,
+        "intelligenceIndex": 54.7610961734445,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1567.85
+            "elo": 1752.8
           }
         },
-        "automationBenchPartialScore": 0.7614416852922641,
-        "terminalBench41": 0.55050505050505,
-        "frontierCode20": 0.389591919191919,
-        "omniscienceAccuracy": 0.5046666666666667,
-        "omniscienceHallucinationRate": 0.0847913862718708,
-        "gdpPdfAllPass": 0.276,
-        "hleDiamond": 0.588,
-        "critptAgenticHard": 0.66,
-        "terminalBenchScience": 0.495238095238095,
+        "automationBenchPartialScore": 0.8518639290309593,
+        "terminalBench41": 0.616161616161616,
+        "frontierCode20": 0.401617424242424,
+        "omniscienceAccuracy": 0.5593333333333333,
+        "omniscienceHallucinationRate": 0.18078668683812404,
+        "gdpPdfAllPass": 0.374,
+        "hleDiamond": 0.647,
+        "critptAgenticHard": 0.63,
+        "terminalBenchScience": 0.59047619047619,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
       },
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "status": "retrieved"

@@ -3416,17 +3416,17 @@
       }
     },
     {
-      "configuration_id": "gemini-4-hydrogen:low",
-      "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
-      "aa_name": "Gemini 4 Hydrogen (Low)",
-      "aa_slug": "gemini-4-hydrogen-low",
-      "model_family": "gemini-4-hydrogen",
-      "reference_effort": "low",
-      "source_effort_label": "Low",
+      "configuration_id": "gemini-helium:minimal",
+      "aa_id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+      "aa_name": "Gemini Helium (Minimal)",
+      "aa_slug": "gemini-helium-minimal",
+      "model_family": "gemini-helium",
+      "reference_effort": "minimal",
+      "source_effort_label": "Minimal",
       "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
-      "api_model": "gemini-4-hydrogen",
+      "api_model": "gemini-helium",
       "dimension_order": [
         "agentic",
         "coding",
@@ -3434,16 +3434,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.3191094615162471,
-        "coding": 0.081979898989899,
-        "knowledge_document": 0.5045494936970448,
-        "scientific_reasoning": 0.2393469387755102
+        "agentic": 0.3812131860364028,
+        "coding": 0.06462191919191917,
+        "knowledge_document": 0.4272472908539228,
+        "scientific_reasoning": 0.2213061224489796
       },
       "vector": [
-        0.3191094615162471,
-        0.081979898989899,
-        0.5045494936970448,
-        0.2393469387755102
+        0.3812131860364028,
+        0.06462191919191917,
+        0.4272472908539228,
+        0.2213061224489796
       ],
       "derived_categories": {
         "agentic": {
@@ -3457,7 +3457,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.3191094615162471,
+          "score": 0.3812131860364028,
           "status": "complete"
         },
         "coding": {
@@ -3471,7 +3471,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.081979898989899,
+          "score": 0.06462191919191917,
           "status": "complete"
         },
         "knowledge_document": {
@@ -3487,7 +3487,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5045494936970448,
+          "score": 0.4272472908539228,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -3503,34 +3503,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.2393469387755102,
+          "score": 0.2213061224489796,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 947.53,
-        "automationbench": 0.6051428460649884,
-        "omniscience_accuracy": 0.4623333333333333,
-        "omniscience_hallucination_rate": 0.1884686918784873,
-        "gdp_pdf_all_pass": 0.282,
-        "terminalbench_4_1": 0.0656565656565657,
-        "frontiercode_2_0": 0.0928621212121212,
-        "hle_diamond": 0.322,
-        "critpt_v2_hard": 0.48,
-        "terminalbench_science": 0.0238095238095238
+        "briefcase_elo": 1132.87,
+        "automationbench": 0.5755477441456115,
+        "omniscience_accuracy": 0.48733333333333334,
+        "omniscience_hallucination_rate": 0.5916775032509753,
+        "gdp_pdf_all_pass": 0.326,
+        "terminalbench_4_1": 0.0707070707070707,
+        "frontiercode_2_0": 0.0605651515151515,
+        "hle_diamond": 0.271,
+        "critpt_v2_hard": 0.475,
+        "terminalbench_science": 0.019047619047619
       },
       "normalized_components": {
-        "briefcase_elo": 0.223765,
-        "automationbench": 0.6051428460649884,
-        "omniscience_accuracy": 0.4623333333333333,
-        "omniscience_hallucination_rate": 0.1884686918784873,
-        "gdp_pdf_all_pass": 0.282,
-        "terminalbench_4_1": 0.0656565656565657,
-        "frontiercode_2_0": 0.0928621212121212,
-        "hle_diamond": 0.322,
-        "critpt_v2_hard": 0.48,
-        "terminalbench_science": 0.0238095238095238,
-        "omniscience_nonhallucination_rate": 0.8115313081215128
+        "briefcase_elo": 0.31643499999999997,
+        "automationbench": 0.5755477441456115,
+        "omniscience_accuracy": 0.48733333333333334,
+        "omniscience_hallucination_rate": 0.5916775032509753,
+        "gdp_pdf_all_pass": 0.326,
+        "terminalbench_4_1": 0.0707070707070707,
+        "frontiercode_2_0": 0.0605651515151515,
+        "hle_diamond": 0.271,
+        "critpt_v2_hard": 0.475,
+        "terminalbench_science": 0.019047619047619,
+        "omniscience_nonhallucination_rate": 0.40832249674902465
       },
       "component_sources": {
         "briefcase_elo": {
@@ -3642,21 +3642,328 @@
         }
       },
       "source_intelligence_index": {
-        "value": 26.8936694361562,
+        "value": 20.878648602724,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
-          "aa_name": "Gemini 4 Hydrogen (Low)",
-          "aa_slug": "gemini-4-hydrogen-low"
+          "aa_id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+          "aa_name": "Gemini Helium (Minimal)",
+          "aa_slug": "gemini-helium-minimal"
         },
         "recorded": {
-          "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
-          "aa_name": "Gemini 4 Hydrogen (Low)",
-          "aa_slug": "gemini-4-hydrogen-low"
+          "aa_id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+          "aa_name": "Gemini Helium (Minimal)",
+          "aa_slug": "gemini-helium-minimal"
+        },
+        "name_matches": true,
+        "slug_matches": true,
+        "status": "matching_id_name_slug"
+      },
+      "recorded_effort": {
+        "slug": "minimal",
+        "label": "minimal",
+        "level": 10
+      },
+      "effort_mapping_status": "not_resolved_by_profile_builder",
+      "source": {
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
+        "source_kind": "public_page"
+      },
+      "source_status": "retrieved",
+      "profile_status": "complete",
+      "raw": {
+        "id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+        "slug": "gemini-helium-minimal",
+        "name": "Gemini Helium (Minimal)",
+        "release": {
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
+          "deprecatedTo": null,
+          "defaultEffort": {
+            "slug": "high",
+            "label": "high"
+          }
+        },
+        "effort": {
+          "slug": "minimal",
+          "label": "minimal",
+          "level": 10
+        },
+        "creator": {
+          "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+          "slug": "google",
+          "name": "Google",
+          "logo": "/img/logos/google.svg",
+          "color": "#34A853",
+          "country": "us"
+        },
+        "intelligenceIndex": 20.878648602724,
+        "briefcaseBreakdown": {
+          "overall": {
+            "elo": 1132.87
+          }
+        },
+        "automationBenchPartialScore": 0.5755477441456115,
+        "terminalBench41": 0.0707070707070707,
+        "frontierCode20": 0.0605651515151515,
+        "omniscienceAccuracy": 0.48733333333333334,
+        "omniscienceHallucinationRate": 0.5916775032509753,
+        "gdpPdfAllPass": 0.326,
+        "hleDiamond": 0.271,
+        "critptAgenticHard": 0.475,
+        "terminalBenchScience": 0.019047619047619,
+        "price1mInputTokens": 1.5,
+        "cacheHitPrice": 0.075,
+        "price1mOutputTokens": 7.5
+      }
+    },
+    {
+      "configuration_id": "gemini-helium:low",
+      "aa_id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+      "aa_name": "Gemini Helium (Low)",
+      "aa_slug": "gemini-helium-low",
+      "model_family": "gemini-helium",
+      "reference_effort": "low",
+      "source_effort_label": "Low",
+      "access_channel": "vertex_ai",
+      "routing_enabled": true,
+      "effort_policy": "mapped_if_supported_else_default",
+      "api_model": "gemini-helium",
+      "dimension_order": [
+        "agentic",
+        "coding",
+        "knowledge_document",
+        "scientific_reasoning"
+      ],
+      "capabilities": {
+        "agentic": 0.41324448605244685,
+        "coding": 0.09574565656565659,
+        "knowledge_document": 0.5270039872408293,
+        "scientific_reasoning": 0.26648979591836736
+      },
+      "vector": [
+        0.41324448605244685,
+        0.09574565656565659,
+        0.5270039872408293,
+        0.26648979591836736
+      ],
+      "derived_categories": {
+        "agentic": {
+          "required_components": [
+            "briefcase_elo",
+            "automationbench"
+          ],
+          "component_weights": {
+            "briefcase_elo": 0.7499999999999999,
+            "automationbench": 0.25
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.41324448605244685,
+          "status": "complete"
+        },
+        "coding": {
+          "required_components": [
+            "terminalbench_4_1",
+            "frontiercode_2_0"
+          ],
+          "component_weights": {
+            "terminalbench_4_1": 0.4,
+            "frontiercode_2_0": 0.6
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.09574565656565659,
+          "status": "complete"
+        },
+        "knowledge_document": {
+          "required_components": [
+            "omniscience_accuracy",
+            "omniscience_nonhallucination_rate",
+            "gdp_pdf_all_pass"
+          ],
+          "component_weights": {
+            "omniscience_accuracy": 0.5,
+            "omniscience_nonhallucination_rate": 0.25,
+            "gdp_pdf_all_pass": 0.25
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.5270039872408293,
+          "status": "complete"
+        },
+        "scientific_reasoning": {
+          "required_components": [
+            "hle_diamond",
+            "critpt_v2_hard",
+            "terminalbench_science"
+          ],
+          "component_weights": {
+            "hle_diamond": 0.28571428571428575,
+            "critpt_v2_hard": 0.28571428571428575,
+            "terminalbench_science": 0.4285714285714286
+          },
+          "missing_components": [],
+          "coverage": 1.0,
+          "score": 0.26648979591836736,
+          "status": "complete"
+        }
+      },
+      "raw_components": {
+        "briefcase_elo": 1197.4,
+        "automationbench": 0.6068779442097871,
+        "omniscience_accuracy": 0.5123333333333333,
+        "omniscience_hallucination_rate": 0.2966507177033493,
+        "gdp_pdf_all_pass": 0.38,
+        "terminalbench_4_1": 0.095959595959596,
+        "frontiercode_2_0": 0.0956030303030303,
+        "hle_diamond": 0.337,
+        "critpt_v2_hard": 0.56,
+        "terminalbench_science": 0.0238095238095238
+      },
+      "normalized_components": {
+        "briefcase_elo": 0.34870000000000007,
+        "automationbench": 0.6068779442097871,
+        "omniscience_accuracy": 0.5123333333333333,
+        "omniscience_hallucination_rate": 0.2966507177033493,
+        "gdp_pdf_all_pass": 0.38,
+        "terminalbench_4_1": 0.095959595959596,
+        "frontiercode_2_0": 0.0956030303030303,
+        "hle_diamond": 0.337,
+        "critpt_v2_hard": 0.56,
+        "terminalbench_science": 0.0238095238095238,
+        "omniscience_nonhallucination_rate": 0.7033492822966507
+      },
+      "component_sources": {
+        "briefcase_elo": {
+          "field_path": "briefcaseBreakdown.overall.elo",
+          "checked_paths": [
+            "briefcaseElo",
+            "briefcaseBreakdown.overall.elo"
+          ],
+          "observed_paths": [
+            "briefcaseBreakdown.overall.elo"
+          ],
+          "transform": "clamp((raw - 500) / 2000, 0, 1)"
+        },
+        "automationbench": {
+          "field_path": "automationBenchPartialScore",
+          "checked_paths": [
+            "automationBenchPartialScore"
+          ],
+          "observed_paths": [
+            "automationBenchPartialScore"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "omniscience_accuracy": {
+          "field_path": "omniscienceAccuracy",
+          "checked_paths": [
+            "omniscienceAccuracy",
+            "omniscienceBreakdown.accuracy"
+          ],
+          "observed_paths": [
+            "omniscienceAccuracy"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "omniscience_hallucination_rate": {
+          "field_path": "omniscienceHallucinationRate",
+          "checked_paths": [
+            "omniscienceHallucinationRate",
+            "omniscienceBreakdown.hallucinationRate"
+          ],
+          "observed_paths": [
+            "omniscienceHallucinationRate"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "gdp_pdf_all_pass": {
+          "field_path": "gdpPdfAllPass",
+          "checked_paths": [
+            "gdpPdfAllPass"
+          ],
+          "observed_paths": [
+            "gdpPdfAllPass"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "terminalbench_4_1": {
+          "field_path": "terminalBench41",
+          "checked_paths": [
+            "terminalBench41"
+          ],
+          "observed_paths": [
+            "terminalBench41"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "frontiercode_2_0": {
+          "field_path": "frontierCode20",
+          "checked_paths": [
+            "frontierCode20"
+          ],
+          "observed_paths": [
+            "frontierCode20"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "hle_diamond": {
+          "field_path": "hleDiamond",
+          "checked_paths": [
+            "hleDiamond"
+          ],
+          "observed_paths": [
+            "hleDiamond"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "critpt_v2_hard": {
+          "field_path": "critptAgenticHard",
+          "checked_paths": [
+            "critptAgenticHard"
+          ],
+          "observed_paths": [
+            "critptAgenticHard"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "terminalbench_science": {
+          "field_path": "terminalBenchScience",
+          "checked_paths": [
+            "terminalBenchScience"
+          ],
+          "observed_paths": [
+            "terminalBenchScience"
+          ],
+          "transform": "identity; raw must be in [0, 1]"
+        },
+        "omniscience_nonhallucination_rate": {
+          "derived_from": "omniscience_hallucination_rate",
+          "transform": "1 - omniscience_hallucination_rate"
+        }
+      },
+      "source_intelligence_index": {
+        "value": 25.1091515509855,
+        "field_path": "intelligenceIndex",
+        "is_estimated": null,
+        "used_as_component": false
+      },
+      "identity": {
+        "requested": {
+          "aa_id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+          "aa_name": "Gemini Helium (Low)",
+          "aa_slug": "gemini-helium-low"
+        },
+        "recorded": {
+          "aa_id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+          "aa_name": "Gemini Helium (Low)",
+          "aa_slug": "gemini-helium-low"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -3669,20 +3976,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
-        "slug": "gemini-4-hydrogen-low",
-        "name": "Gemini 4 Hydrogen (Low)",
+        "id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+        "slug": "gemini-helium-low",
+        "name": "Gemini Helium (Low)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -3702,20 +4009,20 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 26.8936694361562,
+        "intelligenceIndex": 25.1091515509855,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 947.53
+            "elo": 1197.4
           }
         },
-        "automationBenchPartialScore": 0.6051428460649884,
-        "terminalBench41": 0.0656565656565657,
-        "frontierCode20": 0.0928621212121212,
-        "omniscienceAccuracy": 0.4623333333333333,
-        "omniscienceHallucinationRate": 0.1884686918784873,
-        "gdpPdfAllPass": 0.282,
-        "hleDiamond": 0.322,
-        "critptAgenticHard": 0.48,
+        "automationBenchPartialScore": 0.6068779442097871,
+        "terminalBench41": 0.095959595959596,
+        "frontierCode20": 0.0956030303030303,
+        "omniscienceAccuracy": 0.5123333333333333,
+        "omniscienceHallucinationRate": 0.2966507177033493,
+        "gdpPdfAllPass": 0.38,
+        "hleDiamond": 0.337,
+        "critptAgenticHard": 0.56,
         "terminalBenchScience": 0.0238095238095238,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
@@ -3723,17 +4030,17 @@
       }
     },
     {
-      "configuration_id": "gemini-4-hydrogen:medium",
-      "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
-      "aa_name": "Gemini 4 Hydrogen (Medium)",
-      "aa_slug": "gemini-4-hydrogen-medium",
-      "model_family": "gemini-4-hydrogen",
+      "configuration_id": "gemini-helium:medium",
+      "aa_id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+      "aa_name": "Gemini Helium (Medium)",
+      "aa_slug": "gemini-helium-medium",
+      "model_family": "gemini-helium",
       "reference_effort": "medium",
       "source_effort_label": "Medium",
       "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
-      "api_model": "gemini-4-hydrogen",
+      "api_model": "gemini-helium",
       "dimension_order": [
         "agentic",
         "coding",
@@ -3741,16 +4048,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.47846779434938896,
-        "coding": 0.3022749494949496,
-        "knowledge_document": 0.5425376344086021,
-        "scientific_reasoning": 0.375877551020408
+        "agentic": 0.5563798880539784,
+        "coding": 0.3001877272727272,
+        "knowledge_document": 0.5696515794436586,
+        "scientific_reasoning": 0.44183673469387746
       },
       "vector": [
-        0.47846779434938896,
-        0.3022749494949496,
-        0.5425376344086021,
-        0.375877551020408
+        0.5563798880539784,
+        0.3001877272727272,
+        0.5696515794436586,
+        0.44183673469387746
       ],
       "derived_categories": {
         "agentic": {
@@ -3764,7 +4071,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.47846779434938896,
+          "score": 0.5563798880539784,
           "status": "complete"
         },
         "coding": {
@@ -3778,7 +4085,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.3022749494949496,
+          "score": 0.3001877272727272,
           "status": "complete"
         },
         "knowledge_document": {
@@ -3794,7 +4101,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5425376344086021,
+          "score": 0.5696515794436586,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -3810,34 +4117,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.375877551020408,
+          "score": 0.44183673469387746,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1295.86,
-        "automationbench": 0.720081177397556,
-        "omniscience_accuracy": 0.48333333333333334,
-        "omniscience_hallucination_rate": 0.12451612903225806,
-        "gdp_pdf_all_pass": 0.328,
-        "terminalbench_4_1": 0.282828282828283,
-        "frontiercode_2_0": 0.315239393939394,
-        "hle_diamond": 0.477,
-        "critpt_v2_hard": 0.61,
-        "terminalbench_science": 0.152380952380952
+        "briefcase_elo": 1518.12,
+        "automationbench": 0.698339552215914,
+        "omniscience_accuracy": 0.5286666666666666,
+        "omniscience_hallucination_rate": 0.19872701555869873,
+        "gdp_pdf_all_pass": 0.42,
+        "terminalbench_4_1": 0.393939393939394,
+        "frontiercode_2_0": 0.237686616161616,
+        "hle_diamond": 0.45,
+        "critpt_v2_hard": 0.625,
+        "terminalbench_science": 0.314285714285714
       },
       "normalized_components": {
-        "briefcase_elo": 0.39792999999999995,
-        "automationbench": 0.720081177397556,
-        "omniscience_accuracy": 0.48333333333333334,
-        "omniscience_hallucination_rate": 0.12451612903225806,
-        "gdp_pdf_all_pass": 0.328,
-        "terminalbench_4_1": 0.282828282828283,
-        "frontiercode_2_0": 0.315239393939394,
-        "hle_diamond": 0.477,
-        "critpt_v2_hard": 0.61,
-        "terminalbench_science": 0.152380952380952,
-        "omniscience_nonhallucination_rate": 0.8754838709677419
+        "briefcase_elo": 0.50906,
+        "automationbench": 0.698339552215914,
+        "omniscience_accuracy": 0.5286666666666666,
+        "omniscience_hallucination_rate": 0.19872701555869873,
+        "gdp_pdf_all_pass": 0.42,
+        "terminalbench_4_1": 0.393939393939394,
+        "frontiercode_2_0": 0.237686616161616,
+        "hle_diamond": 0.45,
+        "critpt_v2_hard": 0.625,
+        "terminalbench_science": 0.314285714285714,
+        "omniscience_nonhallucination_rate": 0.8012729844413012
       },
       "component_sources": {
         "briefcase_elo": {
@@ -3949,21 +4256,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 41.1319465982478,
+        "value": 39.9245351842949,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
-          "aa_name": "Gemini 4 Hydrogen (Medium)",
-          "aa_slug": "gemini-4-hydrogen-medium"
+          "aa_id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+          "aa_name": "Gemini Helium (Medium)",
+          "aa_slug": "gemini-helium-medium"
         },
         "recorded": {
-          "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
-          "aa_name": "Gemini 4 Hydrogen (Medium)",
-          "aa_slug": "gemini-4-hydrogen-medium"
+          "aa_id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+          "aa_name": "Gemini Helium (Medium)",
+          "aa_slug": "gemini-helium-medium"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -3976,20 +4283,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
-        "slug": "gemini-4-hydrogen-medium",
-        "name": "Gemini 4 Hydrogen (Medium)",
+        "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+        "slug": "gemini-helium-medium",
+        "name": "Gemini Helium (Medium)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -4009,38 +4316,38 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 41.1319465982478,
+        "intelligenceIndex": 39.9245351842949,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1295.86
+            "elo": 1518.12
           }
         },
-        "automationBenchPartialScore": 0.720081177397556,
-        "terminalBench41": 0.282828282828283,
-        "frontierCode20": 0.315239393939394,
-        "omniscienceAccuracy": 0.48333333333333334,
-        "omniscienceHallucinationRate": 0.12451612903225806,
-        "gdpPdfAllPass": 0.328,
-        "hleDiamond": 0.477,
-        "critptAgenticHard": 0.61,
-        "terminalBenchScience": 0.152380952380952,
+        "automationBenchPartialScore": 0.698339552215914,
+        "terminalBench41": 0.393939393939394,
+        "frontierCode20": 0.237686616161616,
+        "omniscienceAccuracy": 0.5286666666666666,
+        "omniscienceHallucinationRate": 0.19872701555869873,
+        "gdpPdfAllPass": 0.42,
+        "hleDiamond": 0.45,
+        "critptAgenticHard": 0.625,
+        "terminalBenchScience": 0.314285714285714,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
       }
     },
     {
-      "configuration_id": "gemini-4-hydrogen:high",
-      "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
-      "aa_name": "Gemini 4 Hydrogen (High)",
-      "aa_slug": "gemini-4-hydrogen-high",
-      "model_family": "gemini-4-hydrogen",
+      "configuration_id": "gemini-helium:high",
+      "aa_id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+      "aa_name": "Gemini Helium (High)",
+      "aa_slug": "gemini-helium-high",
+      "model_family": "gemini-helium",
       "reference_effort": "high",
       "source_effort_label": "High",
       "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
-      "api_model": "gemini-4-hydrogen",
+      "api_model": "gemini-helium",
       "dimension_order": [
         "agentic",
         "coding",
@@ -4048,16 +4355,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.5591922361772476,
-        "coding": 0.4422075757575762,
-        "knowledge_document": 0.5441291532690247,
-        "scientific_reasoning": 0.5101224489795918
+        "agentic": 0.6334976437480978,
+        "coding": 0.454657777777778,
+        "knowledge_document": 0.570635980746089,
+        "scientific_reasoning": 0.5588571428571428
       },
       "vector": [
-        0.5591922361772476,
-        0.4422075757575762,
-        0.5441291532690247,
-        0.5101224489795918
+        0.6334976437480978,
+        0.454657777777778,
+        0.570635980746089,
+        0.5588571428571428
       ],
       "derived_categories": {
         "agentic": {
@@ -4071,7 +4378,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5591922361772476,
+          "score": 0.6334976437480978,
           "status": "complete"
         },
         "coding": {
@@ -4085,7 +4392,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.4422075757575762,
+          "score": 0.454657777777778,
           "status": "complete"
         },
         "knowledge_document": {
@@ -4101,7 +4408,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5441291532690247,
+          "score": 0.570635980746089,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -4117,34 +4424,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5101224489795918,
+          "score": 0.5588571428571428,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1494.94,
-        "automationbench": 0.7443589447089903,
-        "omniscience_accuracy": 0.4816666666666667,
-        "omniscience_hallucination_rate": 0.08681672025723473,
-        "gdp_pdf_all_pass": 0.3,
-        "terminalbench_4_1": 0.560606060606061,
-        "frontiercode_2_0": 0.363275252525253,
-        "hle_diamond": 0.549,
-        "critpt_v2_hard": 0.615,
-        "terminalbench_science": 0.414285714285714
+        "briefcase_elo": 1652.5,
+        "automationbench": 0.8052405749923913,
+        "omniscience_accuracy": 0.5383333333333333,
+        "omniscience_hallucination_rate": 0.15812274368231047,
+        "gdp_pdf_all_pass": 0.364,
+        "terminalbench_4_1": 0.580808080808081,
+        "frontiercode_2_0": 0.370557575757576,
+        "hle_diamond": 0.571,
+        "critpt_v2_hard": 0.635,
+        "terminalbench_science": 0.5
       },
       "normalized_components": {
-        "briefcase_elo": 0.49747,
-        "automationbench": 0.7443589447089903,
-        "omniscience_accuracy": 0.4816666666666667,
-        "omniscience_hallucination_rate": 0.08681672025723473,
-        "gdp_pdf_all_pass": 0.3,
-        "terminalbench_4_1": 0.560606060606061,
-        "frontiercode_2_0": 0.363275252525253,
-        "hle_diamond": 0.549,
-        "critpt_v2_hard": 0.615,
-        "terminalbench_science": 0.414285714285714,
-        "omniscience_nonhallucination_rate": 0.9131832797427653
+        "briefcase_elo": 0.57625,
+        "automationbench": 0.8052405749923913,
+        "omniscience_accuracy": 0.5383333333333333,
+        "omniscience_hallucination_rate": 0.15812274368231047,
+        "gdp_pdf_all_pass": 0.364,
+        "terminalbench_4_1": 0.580808080808081,
+        "frontiercode_2_0": 0.370557575757576,
+        "hle_diamond": 0.571,
+        "critpt_v2_hard": 0.635,
+        "terminalbench_science": 0.5,
+        "omniscience_nonhallucination_rate": 0.8418772563176895
       },
       "component_sources": {
         "briefcase_elo": {
@@ -4256,21 +4563,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 50.9891028971506,
+        "value": 49.8110294411515,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
-          "aa_name": "Gemini 4 Hydrogen (High)",
-          "aa_slug": "gemini-4-hydrogen-high"
+          "aa_id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+          "aa_name": "Gemini Helium (High)",
+          "aa_slug": "gemini-helium-high"
         },
         "recorded": {
-          "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
-          "aa_name": "Gemini 4 Hydrogen (High)",
-          "aa_slug": "gemini-4-hydrogen-high"
+          "aa_id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+          "aa_name": "Gemini Helium (High)",
+          "aa_slug": "gemini-helium-high"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -4283,20 +4590,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
-        "slug": "gemini-4-hydrogen-high",
-        "name": "Gemini 4 Hydrogen (High)",
+        "id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+        "slug": "gemini-helium-high",
+        "name": "Gemini Helium (High)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -4316,38 +4623,38 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 50.9891028971506,
+        "intelligenceIndex": 49.8110294411515,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1494.94
+            "elo": 1652.5
           }
         },
-        "automationBenchPartialScore": 0.7443589447089903,
-        "terminalBench41": 0.560606060606061,
-        "frontierCode20": 0.363275252525253,
-        "omniscienceAccuracy": 0.4816666666666667,
-        "omniscienceHallucinationRate": 0.08681672025723473,
-        "gdpPdfAllPass": 0.3,
-        "hleDiamond": 0.549,
-        "critptAgenticHard": 0.615,
-        "terminalBenchScience": 0.414285714285714,
+        "automationBenchPartialScore": 0.8052405749923913,
+        "terminalBench41": 0.580808080808081,
+        "frontierCode20": 0.370557575757576,
+        "omniscienceAccuracy": 0.5383333333333333,
+        "omniscienceHallucinationRate": 0.15812274368231047,
+        "gdpPdfAllPass": 0.364,
+        "hleDiamond": 0.571,
+        "critptAgenticHard": 0.635,
+        "terminalBenchScience": 0.5,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
       }
     },
     {
-      "configuration_id": "gemini-4-hydrogen:xhigh",
-      "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-      "aa_name": "Gemini 4 Hydrogen (Xhigh)",
-      "aa_slug": "gemini-4-hydrogen",
-      "model_family": "gemini-4-hydrogen",
+      "configuration_id": "gemini-helium:xhigh",
+      "aa_id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+      "aa_name": "Gemini Helium (Xhigh)",
+      "aa_slug": "gemini-helium",
+      "model_family": "gemini-helium",
       "reference_effort": "xhigh",
       "source_effort_label": "Xhigh",
       "access_channel": "vertex_ai",
       "routing_enabled": true,
       "effort_policy": "mapped_if_supported_else_default",
-      "api_model": "gemini-4-hydrogen",
+      "api_model": "gemini-helium",
       "dimension_order": [
         "agentic",
         "coding",
@@ -4355,16 +4662,16 @@
         "scientific_reasoning"
       ],
       "capabilities": {
-        "agentic": 0.5908041713230661,
-        "coding": 0.4539571717171714,
-        "knowledge_document": 0.5501354867653657,
-        "scientific_reasoning": 0.5688163265306122
+        "agentic": 0.6827659822577398,
+        "coding": 0.4874351010101008,
+        "knowledge_document": 0.5779699949571356,
+        "scientific_reasoning": 0.6179183673469386
       },
       "vector": [
-        0.5908041713230661,
-        0.4539571717171714,
-        0.5501354867653657,
-        0.5688163265306122
+        0.6827659822577398,
+        0.4874351010101008,
+        0.5779699949571356,
+        0.6179183673469386
       ],
       "derived_categories": {
         "agentic": {
@@ -4378,7 +4685,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5908041713230661,
+          "score": 0.6827659822577398,
           "status": "complete"
         },
         "coding": {
@@ -4392,7 +4699,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.4539571717171714,
+          "score": 0.4874351010101008,
           "status": "complete"
         },
         "knowledge_document": {
@@ -4408,7 +4715,7 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5501354867653657,
+          "score": 0.5779699949571356,
           "status": "complete"
         },
         "scientific_reasoning": {
@@ -4424,34 +4731,34 @@
           },
           "missing_components": [],
           "coverage": 1.0,
-          "score": 0.5688163265306122,
+          "score": 0.6179183673469386,
           "status": "complete"
         }
       },
       "raw_components": {
-        "briefcase_elo": 1567.85,
-        "automationbench": 0.7614416852922641,
-        "omniscience_accuracy": 0.5046666666666667,
-        "omniscience_hallucination_rate": 0.0847913862718708,
-        "gdp_pdf_all_pass": 0.276,
-        "terminalbench_4_1": 0.55050505050505,
-        "frontiercode_2_0": 0.389591919191919,
-        "hle_diamond": 0.588,
-        "critpt_v2_hard": 0.66,
-        "terminalbench_science": 0.495238095238095
+        "briefcase_elo": 1752.8,
+        "automationbench": 0.8518639290309593,
+        "omniscience_accuracy": 0.5593333333333333,
+        "omniscience_hallucination_rate": 0.18078668683812404,
+        "gdp_pdf_all_pass": 0.374,
+        "terminalbench_4_1": 0.616161616161616,
+        "frontiercode_2_0": 0.401617424242424,
+        "hle_diamond": 0.647,
+        "critpt_v2_hard": 0.63,
+        "terminalbench_science": 0.59047619047619
       },
       "normalized_components": {
-        "briefcase_elo": 0.533925,
-        "automationbench": 0.7614416852922641,
-        "omniscience_accuracy": 0.5046666666666667,
-        "omniscience_hallucination_rate": 0.0847913862718708,
-        "gdp_pdf_all_pass": 0.276,
-        "terminalbench_4_1": 0.55050505050505,
-        "frontiercode_2_0": 0.389591919191919,
-        "hle_diamond": 0.588,
-        "critpt_v2_hard": 0.66,
-        "terminalbench_science": 0.495238095238095,
-        "omniscience_nonhallucination_rate": 0.9152086137281292
+        "briefcase_elo": 0.6264,
+        "automationbench": 0.8518639290309593,
+        "omniscience_accuracy": 0.5593333333333333,
+        "omniscience_hallucination_rate": 0.18078668683812404,
+        "gdp_pdf_all_pass": 0.374,
+        "terminalbench_4_1": 0.616161616161616,
+        "frontiercode_2_0": 0.401617424242424,
+        "hle_diamond": 0.647,
+        "critpt_v2_hard": 0.63,
+        "terminalbench_science": 0.59047619047619,
+        "omniscience_nonhallucination_rate": 0.819213313161876
       },
       "component_sources": {
         "briefcase_elo": {
@@ -4563,21 +4870,21 @@
         }
       },
       "source_intelligence_index": {
-        "value": 54.0707438832693,
+        "value": 54.7610961734445,
         "field_path": "intelligenceIndex",
         "is_estimated": null,
         "used_as_component": false
       },
       "identity": {
         "requested": {
-          "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-          "aa_name": "Gemini 4 Hydrogen (Xhigh)",
-          "aa_slug": "gemini-4-hydrogen"
+          "aa_id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+          "aa_name": "Gemini Helium (Xhigh)",
+          "aa_slug": "gemini-helium"
         },
         "recorded": {
-          "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-          "aa_name": "Gemini 4 Hydrogen (Xhigh)",
-          "aa_slug": "gemini-4-hydrogen"
+          "aa_id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+          "aa_name": "Gemini Helium (Xhigh)",
+          "aa_slug": "gemini-helium"
         },
         "name_matches": true,
         "slug_matches": true,
@@ -4590,20 +4897,20 @@
       },
       "effort_mapping_status": "not_resolved_by_profile_builder",
       "source": {
-        "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-        "retrieved_at_utc": "2026-11-27T02:23:35.594046+00:00",
-        "sha256": "6de8f016783db5b94be1a8dd17a1ec0adc924da8e5d7f7ba002e629b237ad6f5",
+        "url": "https://artificialanalysis.ai/models/gemini-helium",
+        "retrieved_at_utc": "2026-12-18T19:18:11.064431+00:00",
+        "sha256": "7517a42fe43d5f99f5d58a0fb5d958a24c4d5b519b900bb2fdfed8ec60dc3bfd",
         "source_kind": "public_page"
       },
       "source_status": "retrieved",
       "profile_status": "complete",
       "raw": {
-        "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-        "slug": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen (Xhigh)",
+        "id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+        "slug": "gemini-helium",
+        "name": "Gemini Helium (Xhigh)",
         "release": {
-          "slug": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+          "slug": "gemini-helium",
+          "name": "Gemini Helium",
           "deprecatedTo": null,
           "defaultEffort": {
             "slug": "high",
@@ -4623,21 +4930,21 @@
           "color": "#34A853",
           "country": "us"
         },
-        "intelligenceIndex": 54.0707438832693,
+        "intelligenceIndex": 54.7610961734445,
         "briefcaseBreakdown": {
           "overall": {
-            "elo": 1567.85
+            "elo": 1752.8
           }
         },
-        "automationBenchPartialScore": 0.7614416852922641,
-        "terminalBench41": 0.55050505050505,
-        "frontierCode20": 0.389591919191919,
-        "omniscienceAccuracy": 0.5046666666666667,
-        "omniscienceHallucinationRate": 0.0847913862718708,
-        "gdpPdfAllPass": 0.276,
-        "hleDiamond": 0.588,
-        "critptAgenticHard": 0.66,
-        "terminalBenchScience": 0.495238095238095,
+        "automationBenchPartialScore": 0.8518639290309593,
+        "terminalBench41": 0.616161616161616,
+        "frontierCode20": 0.401617424242424,
+        "omniscienceAccuracy": 0.5593333333333333,
+        "omniscienceHallucinationRate": 0.18078668683812404,
+        "gdpPdfAllPass": 0.374,
+        "hleDiamond": 0.647,
+        "critptAgenticHard": 0.63,
+        "terminalBenchScience": 0.59047619047619,
         "price1mInputTokens": 1.5,
         "cacheHitPrice": 0.075,
         "price1mOutputTokens": 7.5
